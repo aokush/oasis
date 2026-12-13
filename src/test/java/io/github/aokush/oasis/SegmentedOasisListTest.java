@@ -23,8 +23,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  *
@@ -1385,35 +1385,35 @@ public class SegmentedOasisListTest {
     /**
      * Test of listIterator method, of class SegmentedOasisList.
      */
-    @Test(expected = IndexOutOfBoundsException.class)
+    @Test
     public void testListIterator_invalid_index_negative() {
         int index = -1;
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
 
-        baseList.listIterator(index);
+        assertThrows(IndexOutOfBoundsException.class, () -> baseList.listIterator(index));
     }
 
     /**
      * Test of listIterator method, of class SegmentedOasisList.
      */
-    @Test(expected = IndexOutOfBoundsException.class)
+    @Test
     public void testListIterator_Invalid_Index_Size() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
 
-        baseList.listIterator(baseList.size());
+        assertThrows(IndexOutOfBoundsException.class, () -> baseList.listIterator(baseList.size()));
     }
 
     /**
      * Test of listIterator method, of class SegmentedOasisList.
      */
-    @Test(expected = IndexOutOfBoundsException.class)
+    @Test
     public void testListIterator_Invalid_Index_Above_Size() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
 
-        baseList.listIterator(baseList.size() + 1);
+        assertThrows(IndexOutOfBoundsException.class, () -> baseList.listIterator(baseList.size() + 1));
     }
 
     /**
@@ -2236,7 +2236,7 @@ public class SegmentedOasisListTest {
     /**
      * Test of next method, of class oasisListIterator.
      */
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void testNext_End() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2));
@@ -2244,7 +2244,7 @@ public class SegmentedOasisListTest {
         ListIterator<Integer> instance = baseList.listIterator();
         instance.next();
         instance.next();
-        instance.next();
+        assertThrows(NoSuchElementException.class, () -> instance.next());
     }
 
     /**
@@ -2320,13 +2320,13 @@ public class SegmentedOasisListTest {
     /**
      * Test of previous method, of class oasisListIterator.
      */
-    @Test(expected = NoSuchElementException.class)
+    @Test
     public void testPrevious_Start() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 5, 8));
 
         ListIterator<Integer> instance = baseList.listIterator();
-        instance.previous();
+        assertThrows(NoSuchElementException.class, () -> instance.previous());
     }
 
     /**
@@ -2394,8 +2394,8 @@ public class SegmentedOasisListTest {
         int expResult = 2;
         int result = instance.nextIndex();
 
-        assertEquals("Calling nextIndex at the end of the iterator should return size of the associated list",
-                expResult, result);
+        assertEquals(expResult, result,
+                "Calling nextIndex at the end of the iterator should return size of the associated list");
     }
 
     /**
@@ -2507,7 +2507,7 @@ public class SegmentedOasisListTest {
     /**
      * Test of remove method, of class oasisListIterator.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testRemove_After_Add() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
@@ -2516,14 +2516,14 @@ public class SegmentedOasisListTest {
         instance.next();
         instance.add(2);
 
-        instance.remove();
+        assertThrows(IllegalStateException.class, () -> instance.remove());
 
     }
 
     /**
      * Test of remove method, of class oasisListIterator.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testRemove_After_Set() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
@@ -2532,14 +2532,14 @@ public class SegmentedOasisListTest {
         instance.next();
         instance.set(2);
 
-        instance.remove();
+        assertThrows(IllegalStateException.class, () -> instance.remove());
 
     }
 
     /**
      * Test of remove method, of class oasisListIterator.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testRemove_After_Remove() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
@@ -2548,7 +2548,7 @@ public class SegmentedOasisListTest {
         instance.next();
         instance.remove();
 
-        instance.remove();
+        assertThrows(IllegalStateException.class, () -> instance.remove());
 
     }
 
@@ -2592,7 +2592,7 @@ public class SegmentedOasisListTest {
     /**
      * Test of set method, of class oasisListIterator.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testSet_After_Add() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
@@ -2602,14 +2602,14 @@ public class SegmentedOasisListTest {
         instance.next();
         instance.add(3);
 
-        instance.set(2);
+        assertThrows(IllegalStateException.class, () -> instance.set(2));
 
     }
 
     /**
      * Test of set method, of class oasisListIterator.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testSet_After_Set() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
@@ -2619,14 +2619,14 @@ public class SegmentedOasisListTest {
         instance.next();
         instance.set(3);
 
-        instance.set(2);
+        assertThrows(IllegalStateException.class, () -> instance.set(2));
 
     }
 
     /**
      * Test of set method, of class oasisListIterator.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testSet_After_Remove() {
         OasisList<Integer> baseList = new SegmentedOasisList<>();
         baseList.addAll(Arrays.asList(1, 2, 6, 8));
@@ -2636,7 +2636,7 @@ public class SegmentedOasisListTest {
         instance.next();
         instance.remove();
 
-        instance.set(2);
+        assertThrows(IllegalStateException.class, () -> instance.set(2));
 
     }
 

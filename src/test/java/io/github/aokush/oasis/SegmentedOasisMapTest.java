@@ -23,9 +23,9 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.IntStream;
 import java.util.Set;
-import org.junit.AfterClass;
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  *
@@ -35,7 +35,7 @@ public class SegmentedOasisMapTest {
 
     private static List<File> directoriesToDelete = new ArrayList<>();
 
-    @AfterClass
+    @AfterAll
     public static void testClassCleanup() {
 
         directoriesToDelete.stream().forEach(f -> {
@@ -1753,7 +1753,7 @@ public class SegmentedOasisMapTest {
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1765,14 +1765,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        assertNumberFilesInDirectory(instance.instanceStore(), 0);
+        assertThrows(IllegalStateException.class, () -> assertNumberFilesInDirectory(instance.instanceStore(), 0));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Size() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -1781,14 +1781,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.size();
+        assertThrows(IllegalStateException.class, () -> instance.size());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Size_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1800,14 +1800,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.size();
+        assertThrows(IllegalStateException.class, () -> instance.size());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_IsEmpty() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -1816,14 +1816,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.isEmpty();
+        assertThrows(IllegalStateException.class, () -> instance.isEmpty());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_IsEmpty_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1835,14 +1835,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.isEmpty();
+        assertThrows(IllegalStateException.class, () -> instance.isEmpty());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_ContainsKey() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -1851,14 +1851,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.containsKey(3);
+        assertThrows(IllegalStateException.class, () -> instance.containsKey(3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_ContainsKey_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1870,14 +1870,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.containsKey(3);
+        assertThrows(IllegalStateException.class, () -> instance.containsKey(3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_ContainsValue() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1886,14 +1886,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.containsValue(3);
+        assertThrows(IllegalStateException.class, () -> instance.containsValue(3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_ContainsValue_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1905,14 +1905,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.containsValue(3);
+        assertThrows(IllegalStateException.class, () -> instance.containsValue(3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Get() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1921,14 +1921,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.get(3);
+        assertThrows(IllegalStateException.class, () -> instance.get(3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Get_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1940,14 +1940,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.get(3);
+        assertThrows(IllegalStateException.class, () -> instance.get(3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Put() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1956,14 +1956,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.put(3, 3);
+        assertThrows(IllegalStateException.class, () -> instance.put(3, 3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Put_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1975,14 +1975,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.put(3, 3);
+        assertThrows(IllegalStateException.class, () -> instance.put(3, 3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Remove() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -1991,14 +1991,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.remove(3);
+        assertThrows(IllegalStateException.class, () -> instance.remove(3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Remove_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2010,14 +2010,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.remove(3);
+        assertThrows(IllegalStateException.class, () -> instance.remove(3));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Clear() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2026,14 +2026,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.clear();
+        assertThrows(IllegalStateException.class, () -> instance.clear());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Clear_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2045,14 +2045,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.clear();
+        assertThrows(IllegalStateException.class, () -> instance.clear());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_PutAll() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2061,14 +2061,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.putAll(new HashMap<>());
+        assertThrows(IllegalStateException.class, () -> instance.putAll(new HashMap<>()));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_PutAll_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2080,14 +2080,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.putAll(new HashMap<>());
+        assertThrows(IllegalStateException.class, () -> instance.putAll(new HashMap<>()));
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Keyset() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2096,14 +2096,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.keySet();
+        assertThrows(IllegalStateException.class, () -> instance.keySet());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Keyset_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2115,14 +2115,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.keySet();
+        assertThrows(IllegalStateException.class, () -> instance.keySet());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Values() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2131,14 +2131,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.values();
+        assertThrows(IllegalStateException.class, () -> instance.values());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Values_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2150,14 +2150,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.values();
+        assertThrows(IllegalStateException.class, () -> instance.values());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_EntrySet() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2166,14 +2166,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.entrySet();
+        assertThrows(IllegalStateException.class, () -> instance.entrySet());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_EntrySet_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2185,14 +2185,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.entrySet();
+        assertThrows(IllegalStateException.class, () -> instance.entrySet());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_EnableCache() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2201,14 +2201,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.enableCache();
+        assertThrows(IllegalStateException.class, () -> instance.enableCache());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_DisableCache_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2220,14 +2220,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.disableCache();
+        assertThrows(IllegalStateException.class, () -> instance.disableCache());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_DisableCache() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2236,14 +2236,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.disableCache();
+        assertThrows(IllegalStateException.class, () -> instance.disableCache());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_EnableCache_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2255,7 +2255,7 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.enableCache();
+        assertThrows(IllegalStateException.class, () -> instance.enableCache());
 
     }
 
@@ -2353,7 +2353,7 @@ public class SegmentedOasisMapTest {
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Compact() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2362,14 +2362,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.compact();
+        assertThrows(IllegalStateException.class, () -> instance.compact());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_Compact_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2381,14 +2381,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.compact();
+        assertThrows(IllegalStateException.class, () -> instance.compact());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_IsCacheEnabled() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2397,14 +2397,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.isCacheEnabled();
+        assertThrows(IllegalStateException.class, () -> instance.isCacheEnabled());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_IsCacheEnabled_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2416,14 +2416,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.isCacheEnabled();
+        assertThrows(IllegalStateException.class, () -> instance.isCacheEnabled());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_InstanceStore() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2432,14 +2432,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.instanceStore();
+        assertThrows(IllegalStateException.class, () -> instance.instanceStore());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_InstanceStore_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2451,14 +2451,14 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.instanceStore();
+        assertThrows(IllegalStateException.class, () -> instance.instanceStore());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_PersistedSegmentCount() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
@@ -2467,14 +2467,14 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.destroy();
 
-        instance.persistedSegmentCount();
+        assertThrows(IllegalStateException.class, () -> instance.persistedSegmentCount());
 
     }
 
     /**
      * Test of destroy, of class SegmentedOasisMap.
      */
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testDestroy_PersistedSegmentCount_Overflow() throws Exception {
 
         SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
@@ -2486,7 +2486,7 @@ public class SegmentedOasisMapTest {
         instance.put(6, 6);
         instance.destroy();
 
-        instance.persistedSegmentCount();
+        assertThrows(IllegalStateException.class, () -> instance.persistedSegmentCount());
 
     }
 

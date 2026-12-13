@@ -5,18 +5,18 @@
  */
 package io.github.aokush.oasis;
 
-import org.junit.runner.RunWith;
-import org.junit.runners.Suite;
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
 
 /**
  *
  * @author AKuseju
  */
-@RunWith(Suite.class)
-@Suite.SuiteClasses({
+@Suite
+@SelectClasses({
    SegmentedOasisListTest.class,
    SegmentedOasisMapTest.class
 })
 public class AllTestsSuite {
-    
+
 }
