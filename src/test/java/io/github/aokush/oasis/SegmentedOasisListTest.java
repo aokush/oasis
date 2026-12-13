@@ -1,11 +1,7 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package io.github.aokush.oasis;
 
-import io.github.aokush.oasis.OasisList;
+import static org.junit.jupiter.api.Assertions.*;
+
 import io.github.aokush.oasis.segmented.SegmentedOasisList;
 import java.io.File;
 import java.io.FileInputStream;
@@ -15,8 +11,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.attribute.FileAttribute;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
@@ -24,12 +18,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
-/**
- *
- * @author AKuseju
- */
 public class SegmentedOasisListTest {
 
     public SegmentedOasisListTest() {
@@ -306,7 +295,7 @@ public class SegmentedOasisListTest {
         instance.add(5);
         instance.add(6);
 
-        Integer[] expResult = { 1, 2, 3, 4, 5, 6 };
+        Integer[] expResult = {1, 2, 3, 4, 5, 6};
         Object[] result = instance.toArray();
         assertArrayEquals(expResult, result);
 
@@ -325,7 +314,7 @@ public class SegmentedOasisListTest {
         instance.add(5);
         instance.add(6);
 
-        Integer[] expResult = { 1, 2, 3, 4, 5, 6 };
+        Integer[] expResult = {1, 2, 3, 4, 5, 6};
         Integer[] result = instance.toArray(new Integer[] {});
         assertArrayEquals(expResult, result);
     }
@@ -1935,7 +1924,6 @@ public class SegmentedOasisListTest {
 
     }
 
-    
     /**
      * Test of compact, of class SegmentedOasisList.
      */
@@ -1979,7 +1967,6 @@ public class SegmentedOasisListTest {
         assertEquals(2, instance.persistedSegmentCount());
 
     }
-
 
     /**
      * Test of compact, of class SegmentedOasisList.
@@ -2054,7 +2041,6 @@ public class SegmentedOasisListTest {
      * Test of compact, of class SegmentedOasisList.
      */
     @Test
-    // @Ignore
     public void testCompact_Last_Segment_Emptied_Caching_Disabled() throws Exception {
 
         File file = new File(System.getProperty("java.io.tmpdir") + File.separator
@@ -2725,7 +2711,6 @@ public class SegmentedOasisListTest {
         ListIterator<Integer> instance = baseList.listIterator();
         instance.next();
         instance.next();
-        ;
 
         instance.set(3);
         instance.add(9);
@@ -2745,7 +2730,6 @@ public class SegmentedOasisListTest {
         ListIterator<Integer> instance = baseList.listIterator();
         instance.next();
         instance.next();
-        ;
 
         instance.remove();
         instance.add(9);

@@ -3,14 +3,15 @@ package io.github.aokush.oasis.segmented;
 import java.math.BigInteger;
 
 /**
- * Generates a value that determines the segment where an entry should be stored
+ * Generates a value that determines the segment where an entry should be stored.
  *
  * @author AKuseju
- * @param <K>
  */
 class SimpleSegmentParitioner implements SegmentParitioner {
 
-    final int modulo;
+    private static final int DECIMAL_RADIX = 10;
+
+    private final int modulo;
 
     SimpleSegmentParitioner(int modulo) {
         this.modulo = modulo;
@@ -26,7 +27,7 @@ class SimpleSegmentParitioner implements SegmentParitioner {
         StringBuilder builder = new StringBuilder();
 
         for (char c : value.toCharArray()) {
-            builder.append(Character.digit(c, 10));
+            builder.append(Character.digit(c, DECIMAL_RADIX));
         }
 
         BigInteger bigInt = new BigInteger(builder.toString());

@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package io.github.aokush.oasis.segmented;
 
 import java.io.Serializable;
@@ -10,7 +5,7 @@ import java.util.Objects;
 
 /**
  * An instance of this class wraps an instance of OasisCollection to provide
- * additional management features when needed
+ * additional management features when needed.
  *
  * @author AKuseju
  * @param <K>

@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+  "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+  "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<!--
+  Narrow, file-scoped Checkstyle suppressions for the Oasis modernization
+  (specs/001-upgrade-dependencies-cleanup, Task 5). Each entry is dated
+  2026-12-13, scoped to the listed files only, and records why the
+  violation is accepted rather than fixed in code. Anything not listed
+  here still fails the build.
+
+  Rationale summary:
+  - NoFinalizerCheck: finalize() is retained intentionally in the three
+    segmented classes (protected API, R-04); migration to Cleaner is a
+    separate follow-up, not part of this feature.
+  - IllegalCatchCheck: the segmented classes catch Throwable/Exception
+    around segment IO to degrade gracefully; behavior is frozen (FR-004).
+  - NestedIfDepthCheck: segment read/write/search logic is inherently
+    nested in these large legacy classes; refactoring is out of scope.
+  - OverloadMethodsDeclarationOrderCheck: overloaded methods (add/remove/
+    compact) are far apart in the large segmented classes. Reordering
+    ~150 lines purely for declaration order risks compile/review churn
+    in FR-004-frozen code; accepted until a dedicated refactor.
+  - HideUtilityClassConstructorCheck (Utilities): the implicit public
+    constructor is part of the frozen public API surface (FR-004);
+    adding a private constructor would alter it. Suppressed instead.
+  - MagicNumberCheck + FileLengthCheck (tests): the two legacy test
+    classes are large fixture-driven suites (1226 magic-number literals,
+    ~2500 lines). Splitting/extracting constants is out of scope for
+    this feature and risks test-integrity regressions.
+-->
+<suppressions>
+  <!-- finalize() retained per R-04 (protected API freeze) -->
+  <suppress checks="NoFinalizerCheck"
+            files="(SegmentedOasisList|SegmentedOasisMap|SegmentedHashOasisMap)\.java"/>
+
+  <!-- Broad catches around segment IO; behavior frozen (FR-004) -->
+  <suppress checks="IllegalCatchCheck"
+            files="(SegmentedOasisList|SegmentedOasisMap|SegmentedHashOasisMap)\.java"/>
+
+  <!-- Inherently nested segment logic in large legacy classes -->
+  <suppress checks="NestedIfDepthCheck"
+            files="(SegmentedOasisList|SegmentedOasisMap|SegmentedHashOasisMap|Utilities)\.java"/>
+
+  <!-- Overloads far apart in large frozen classes; reorder is high-churn -->
+  <suppress checks="OverloadMethodsDeclarationOrderCheck"
+            files="(SegmentedOasisList|SegmentedOasisMap|SegmentedHashOasisMap)\.java"/>
+
+  <!-- Implicit public constructor is frozen API (FR-004) -->
+  <suppress checks="HideUtilityClassConstructorCheck"
+            files="Utilities\.java"/>
+
+  <!-- Large fixture-driven legacy test suites -->
+  <suppress checks="MagicNumberCheck"
+            files="SegmentedOasis(List|Map)Test\.java"/>
+  <suppress checks="FileLengthCheck"
+            files="SegmentedOasis(List|Map)Test\.java"/>
+</suppressions>

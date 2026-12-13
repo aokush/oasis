@@ -1,9 +1,6 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package io.github.aokush.oasis;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 import io.github.aokush.oasis.segmented.SegmentedHashOasisMap;
 import io.github.aokush.oasis.util.Utilities;
@@ -21,16 +18,11 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.stream.IntStream;
 import java.util.Set;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
-/**
- *
- * @author AKuseju
- */
 public class SegmentedOasisMapTest {
 
     private static List<File> directoriesToDelete = new ArrayList<>();
@@ -578,7 +570,6 @@ public class SegmentedOasisMapTest {
         instance.put(3, 3);
         instance.put(4, 3);
         instance.put(5, 3);
-        ;
 
         long expResult = 4;
         instance.remove(2);
@@ -1597,7 +1588,6 @@ public class SegmentedOasisMapTest {
      * Test of compact, of class SegmentedOasisMap.
      */
     @Test
-    // @Ignore
     public void testCompact_Last_Segment_Emptied_Caching_Disabled() throws Exception {
 
         File file = new File(System.getProperty("java.io.tmpdir") + File.separator
@@ -2322,7 +2312,6 @@ public class SegmentedOasisMapTest {
         // remove 2 items from memory before compacting fast
         instance.remove(1);
         instance.remove(2);
-        
 
         instance.compactFast();
 

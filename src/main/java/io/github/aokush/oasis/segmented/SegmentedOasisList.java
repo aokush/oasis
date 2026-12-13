@@ -1,5 +1,7 @@
 package io.github.aokush.oasis.segmented;
 
+import io.github.aokush.oasis.OasisList;
+import io.github.aokush.oasis.util.Utilities;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -24,10 +26,6 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-
-import io.github.aokush.oasis.OasisList;
-import io.github.aokush.oasis.util.Utilities;
-
 /**
  * An instance of SegmentedOasisList provides an implementation of
  * {@link java.util.List List} interface with the ability to overflow to disk
@@ -38,7 +36,7 @@ import io.github.aokush.oasis.util.Utilities;
  * value is used. The default location for the disk overflow store is the
  * {java.io.tmdir}.oasis-collection
  *
- * An instance of this class is not thread-safe
+ * An instance of this class is not thread-safe.
  *
  * @author AKuseju
  * @param <E>
@@ -46,19 +44,18 @@ import io.github.aokush.oasis.util.Utilities;
 public class SegmentedOasisList<E extends Serializable>
         implements OasisList<E>, SegmentedOasisCollection, Serializable {
 
+    public static final String PERSISTED_SEGMENT_STORE_PREFIX = "oasis-lists-";
     private static final Logger LOGGER = Logger.getLogger(SegmentedOasisList.class.getName());
 
     /*
-     * A shared store for all instances in teh same process
+     * A shared store for all instances in the same process
      */
     private static final File STORE;
 
     /*
      * Holds a Queue of directories to remove when the jvm exists
      */
-    private static final ConcurrentLinkedQueue<String> directoriesToClean = new ConcurrentLinkedQueue<>();
-
-    public static final String PERSISTED_SEGMENT_STORE_PREFIX = "oasis-lists-";
+    private static final ConcurrentLinkedQueue<String> DIRECTORIES_TO_CLEAN = new ConcurrentLinkedQueue<>();
 
     /*
      * The number of items stored in this instance
@@ -130,7 +127,7 @@ public class SegmentedOasisList<E extends Serializable>
 
             @Override
             public void run() {
-                for (String dir : directoriesToClean) {
+                for (String dir : DIRECTORIES_TO_CLEAN) {
                     Utilities.rmdir(new File(dir));
                 }
             }
@@ -142,7 +139,7 @@ public class SegmentedOasisList<E extends Serializable>
      * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#OJBECT_COUNT_IN_MEMORY
      * 200000} items in memory and
      * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#SEGMENT_SIZE 50000}
-     * segment size
+     * segment size.
      */
     public SegmentedOasisList() {
         this(OJBECT_COUNT_IN_MEMORY, SEGMENT_SIZE);
@@ -151,7 +148,7 @@ public class SegmentedOasisList<E extends Serializable>
     /**
      * Creates an instance with a custom number for items in memory and
      * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#SEGMENT_SIZE 50000}
-     * segment size
+     * segment size.
      *
      * @param itemsStoredInMemory
      */
@@ -160,7 +157,7 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * Creates an instance with a custom number for items in memory and segment size
+     * Creates an instance with a custom number for items in memory and segment size.
      *
      * @param itemsStoredInMemory
      * @param segmentSize
@@ -174,7 +171,7 @@ public class SegmentedOasisList<E extends Serializable>
 
     /**
      * Creates an instance with a default number for items in memory and segment
-     * size. Segments are stored in the location provided as arguments
+     * size. Segments are stored in the location provided as arguments.
      *
      * @param diskStorePath
      */
@@ -184,7 +181,7 @@ public class SegmentedOasisList<E extends Serializable>
 
     /**
      * Creates an instance with a default number for items in memory and segment
-     * size. Segments are stored in the location provided as arguments
+     * size. Segments are stored in the location provided as arguments.
      *
      * @param diskStorePath
      */
@@ -194,7 +191,7 @@ public class SegmentedOasisList<E extends Serializable>
 
     /**
      * Creates an instance with a custom number for items in memory, segment size
-     * and stored ocation provided as arguments
+     * and stored ocation provided as arguments.
      *
      * @param itemsStoredInMemory
      * @param segmentSize
@@ -206,7 +203,7 @@ public class SegmentedOasisList<E extends Serializable>
 
     /**
      * Creates an instance with a custom number for items in memory, segment size
-     * and stored ocation provided as arguments
+     * and stored ocation provided as arguments.
      *
      * @param itemsStoredInMemory
      * @param segmentSize
@@ -217,25 +214,23 @@ public class SegmentedOasisList<E extends Serializable>
         this.itemsStoredIneachSegment = segmentSize;
         memoryStore = new ArrayList<>();
         storagePath = prepareStorage(diskStorePath);
-        ;
     }
 
     private String prepareStorage(String customPath) {
         File instanceStore = null;
 
         String uniqueDir = File.separator + UUID.randomUUID().toString();
-        // Using defauly persisted segment store
+        // Using default persisted segment store
         if (customPath.equals(STORE.getAbsolutePath())) {
             instanceStore = new File(customPath + uniqueDir);
         } else {
-            // construct directory structure similar to teh default execpt
-            // that the base location is diffrent
+            // construct directory structure similar to the default except
+            // that the base location is different
 
-            // extract the oasis collection direcotory in odrer to create a similar
+            // extract the oasis collection directory in order to create a similar
             // structure in the custom
             // location provided
             String dirStruc = STORE.getAbsolutePath().substring(System.getProperty("java.io.tmpdir").length());
-            ;
             instanceStore = new File(customPath + dirStruc + uniqueDir);
 
             instanceStore.getParentFile().deleteOnExit();
@@ -243,16 +238,16 @@ public class SegmentedOasisList<E extends Serializable>
 
         instanceStore.mkdirs();
         instanceStore.deleteOnExit();
-        directoriesToClean.add(instanceStore.getAbsolutePath());
+        DIRECTORIES_TO_CLEAN.add(instanceStore.getAbsolutePath());
 
         return instanceStore.getAbsolutePath();
     }
 
     /**
-     * {@link java.util.List#size() List.size()}
+     * Returns the number of elements in this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public int size() {
@@ -261,10 +256,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#isEmpty() List.isEmpty()}
+     * Returns whether this list contains no elements.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean isEmpty() {
@@ -273,10 +268,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#contains(Object) List.contains(Object)}
+     * Returns whether this list contains the specified element.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean contains(Object o) {
@@ -299,7 +294,10 @@ public class SegmentedOasisList<E extends Serializable>
                     for (String fileName : persistedSegTracker) {
 
                         SegmentContext<List<E>> read = getSegment(fileName);
-                        if (!read.getData().isEmpty() && (found = read.getData().contains(o))) {
+                        if (!read.getData().isEmpty()) {
+                            found = read.getData().contains(o);
+                        }
+                        if (found) {
                             break;
                         }
                     }
@@ -314,10 +312,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#toArray() List.toArray()}
+     * Returns an array containing the elements in this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public Iterator<E> iterator() {
@@ -326,10 +324,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#toArray() List.toArray()}
+     * Returns an array containing the elements in this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public Object[] toArray() {
@@ -354,10 +352,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#toArray(Object[]) List.toArray(T[])}
+     * Returns an array containing the elements in this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      * @return T[]
      */
     @Override
@@ -391,10 +389,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#add(Object) List.add(E)}
+     * Appends the specified element to the end of this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean add(E e) {
@@ -429,10 +427,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#remove(Object o) List.remove(Object o)}
+     * Removes the first occurrence of the specified element from this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean remove(Object o) {
@@ -451,7 +449,10 @@ public class SegmentedOasisList<E extends Serializable>
                 fileName = persistedSegTracker.get(i);
 
                 SegmentContext<List<E>> read = getSegment(fileName);
-                if (!read.getData().isEmpty() && (isRemoved = read.getData().remove(o))) {
+                if (!read.getData().isEmpty()) {
+                    isRemoved = read.getData().remove(o);
+                }
+                if (isRemoved) {
                     read.markDirty();
                     writeSegment(read, fileName);
                     break;
@@ -472,10 +473,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#containsAll(Collection) List.containsAll(Collection)}
+     * Returns whether this list contains all elements of the specified collection.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean containsAll(Collection<?> c) {
@@ -483,7 +484,8 @@ public class SegmentedOasisList<E extends Serializable>
         boolean containsAll = true;
 
         for (Object item : c) {
-            if (!(containsAll = contains(item))) {
+            containsAll = contains(item);
+            if (!containsAll) {
                 break;
             }
         }
@@ -492,10 +494,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#addAll(Collection) ListaddAll(Collection)}
+     * Adds all elements of the specified collection to this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean addAll(Collection<? extends E> c) {
@@ -503,7 +505,8 @@ public class SegmentedOasisList<E extends Serializable>
         boolean allAdded = true;
 
         for (E item : c) {
-            if (!(allAdded = add(item))) {
+            allAdded = add(item);
+            if (!allAdded) {
                 break;
             }
         }
@@ -512,27 +515,28 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#addAll(int, Collection) ListaddAll(int, Collection)}
+     * Adds all elements of the specified collection to this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean addAll(int index, Collection<? extends E> c) {
 
         checkIfDestroyed();
+        int currentIndex = index;
         for (E item : c) {
-            add(index++, item);
+            add(currentIndex++, item);
         }
 
         return true;
     }
 
     /**
-     * {@link java.util.List#removeAll(Collection) List.removeAll(Collection)}
+     * Removes all elements contained in the specified collection.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean removeAll(Collection<?> c) {
@@ -579,10 +583,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#retainAll(Collection) List.retainAll(Collection)}
+     * Retains only elements contained in the specified collection.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean retainAll(Collection<?> c) {
@@ -627,10 +631,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#clear() List.clear()}
+     * Removes all elements from this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public void clear() {
@@ -664,10 +668,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#get(int index) List.get(int index)}
+     * Returns the element at the specified position in this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public E get(int index) {
@@ -707,10 +711,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#set(int, Object) List.set(int, E)}
+     * Replaces the element at the specified position with the specified element.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public E set(int index, E element) {
@@ -752,10 +756,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#add(int, Object) List.add(int, E)}
+     * Appends the specified element to the end of this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public void add(int index, E element) {
@@ -806,10 +810,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#remove(int index) List.remove(int index)}
+     * Removes the element at the specified position from this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public E remove(int index) {
@@ -856,10 +860,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#indexOf(Object o) List.indexOf(Object o)}
+     * Returns the index of the first occurrence of the specified element.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public int indexOf(Object o) {
@@ -903,10 +907,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#lastIndexOf(Object o) List.lastIndexOf(Object o)}
+     * Returns the index of the last occurrence of the specified element.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public int lastIndexOf(Object o) {
@@ -951,10 +955,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#listIterator() List.listIterator()}
+     * Returns a list iterator over the elements in this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public ListIterator<E> listIterator() {
@@ -963,10 +967,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#listIterator(int index) List.listIterator(int index)}
+     * Returns a list iterator over the elements in this list.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public ListIterator<E> listIterator(int index) {
@@ -979,11 +983,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link java.util.List#subList(int fromIndex, int toIndex) List.subList(int
-     * fromIndex, int toIndex)}
+     * Returns a view of the portion of this list between the specified indexes.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public List<E> subList(int fromIndex, int toIndex) {
@@ -1062,11 +1065,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#enableCache()
-     * SegmentedOasisCollection.enableCache()}
+     * Enables the cache associated with this collection.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public void enableCache() {
@@ -1079,11 +1081,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#disableCache()
-     * SegmentedOasisCollection.disableCache()}
+     * Disables the cache associated with this collection.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public void disableCache() {
@@ -1102,11 +1103,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#isCacheEnabled()
-     * SegmentedOasisCollection.isCacheEnabled()}
+     * Returns whether the cache is enabled.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public boolean isCacheEnabled() {
@@ -1116,7 +1116,7 @@ public class SegmentedOasisList<E extends Serializable>
 
     /**
      * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#destroy()
-     * SegmentedOasisCollection.destroy()}
+     * SegmentedOasisCollection.destroy()}.
      */
     @Override
     public void destroy() {
@@ -1253,11 +1253,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#instanceStore()
-     * SegmentedOasisCollection.instanceStore()}
+     * Returns the store location for this collection.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public String instanceStore() {
@@ -1266,11 +1265,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#persistedSegmentCount()
-     * SegmentedOasisCollection.persistedSegmentCount()}
+     * Returns the number of segments persisted for this collection.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public int persistedSegmentCount() {
@@ -1283,11 +1281,10 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#compact()
-     * SegmentedOasisCollection.compact()}
+     * Compacts this collection to reduce the number of persisted segments.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public void compact() {
@@ -1337,14 +1334,14 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
-     * 
+     *
      * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#compactFast()
      * SegmentedOasisCollection.compactFast()}
-     * 
+     *
      * Fast compaction is only applicable when the cache is not in use.
      *
      * @throws IllegalStateException If destroy has already been called on this
-     *                               instance
+     *                               instance.
      */
     @Override
     public void compactFast() {
@@ -1386,9 +1383,9 @@ public class SegmentedOasisList<E extends Serializable>
             persistedSegTracker.removeAll(segmentToDel);
             Utilities.deleteSegFiles(segmentToDel);
 
-            // new segmenyt may contain data that may need to be compacted as well
+            // new segment may contain data that may need to be compacted as well
             if (memoryStore.size() < this.itemsStoredInMemory && persistedSegTracker.isEmpty() && newSegment != null) {
-    
+
                 if (!newSegment.getData().isEmpty()) {
                     int itemsToMove = this.itemsStoredInMemory - memoryStore.size();
 
@@ -1397,10 +1394,11 @@ public class SegmentedOasisList<E extends Serializable>
                         newSegment.getData().clear();
                     } else {
                         memoryStore.addAll(newSegment.getData().subList(0, itemsToMove));
-                        newSegment.setData(new ArrayList<>(newSegment.getData().subList(itemsToMove, newSegment.getData().size())));
+                        newSegment.setData(new ArrayList<>(
+                                newSegment.getData().subList(itemsToMove, newSegment.getData().size())));
                     }
                 }
-            }            
+            }
         }
 
     }
@@ -1556,11 +1554,11 @@ public class SegmentedOasisList<E extends Serializable>
         private int currentIndex;
         private LastCall lastCall;
 
-        public OasisSegmentedListIterator(OasisList<E> backingList) {
+        OasisSegmentedListIterator(OasisList<E> backingList) {
             this.backingList = backingList;
         }
 
-        public OasisSegmentedListIterator(OasisList<E> backingList, int startIndex) {
+        OasisSegmentedListIterator(OasisList<E> backingList, int startIndex) {
 
             if (startIndex < 0 || startIndex >= backingList.size()) {
                 throw new IndexOutOfBoundsException("Index out of range");
