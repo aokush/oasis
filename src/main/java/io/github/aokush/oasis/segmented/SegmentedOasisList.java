@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.nio.file.Files;
 import java.text.DateFormat;
@@ -23,8 +24,6 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.nustaq.serialization.FSTObjectInput;
-import org.nustaq.serialization.FSTObjectOutput;
 
 import io.github.aokush.oasis.OasisList;
 import io.github.aokush.oasis.util.Utilities;
@@ -1218,8 +1217,8 @@ public class SegmentedOasisList<E extends Serializable>
         SegmentContext read = null;
 
         try (FileInputStream fileStrm = new FileInputStream(new File(fileName));
-                FSTObjectInput in = new FSTObjectInput(fileStrm)) {
-            read = new SegmentContext((List<E>) in.readObject(List.class));
+                ObjectInputStream in = new ObjectInputStream(fileStrm)) {
+            read = new SegmentContext((List<E>) in.readObject());
 
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);
@@ -1237,8 +1236,8 @@ public class SegmentedOasisList<E extends Serializable>
             } else {
 
                 try (FileOutputStream fileStrm = new FileOutputStream(new File(fileName));
-                        FSTObjectOutput out = new FSTObjectOutput(fileStrm)) {
-                    out.writeObject(sgtCtx.getData(), List.class);
+                        ObjectOutputStream out = new ObjectOutputStream(fileStrm)) {
+                    out.writeObject(sgtCtx.getData());
 
                 } catch (Exception ex) {
                     LOGGER.log(Level.SEVERE, null, ex);

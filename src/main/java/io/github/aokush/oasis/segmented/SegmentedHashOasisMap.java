@@ -5,6 +5,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.nio.file.Files;
 import java.text.DateFormat;
@@ -25,8 +26,6 @@ import java.util.logging.Logger;
 
 import io.github.aokush.oasis.OasisMap;
 import io.github.aokush.oasis.util.Utilities;
-import org.nustaq.serialization.FSTObjectInput;
-import org.nustaq.serialization.FSTObjectOutput;
 
 /**
  * An instance of SegmentedOasisMap is an implementation of Java Map interface
@@ -931,8 +930,8 @@ public class SegmentedHashOasisMap<K extends Serializable, V extends Serializabl
         Map<K, V> read = null;
 
         try (FileInputStream fileStrm = new FileInputStream(new File(fileName));
-                FSTObjectInput in = new FSTObjectInput(fileStrm)) {
-            read = (Map<K, V>) in.readObject(Map.class);
+                ObjectInputStream in = new ObjectInputStream(fileStrm)) {
+            read = (Map<K, V>) in.readObject();
 
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);
@@ -952,8 +951,8 @@ public class SegmentedHashOasisMap<K extends Serializable, V extends Serializabl
             } else {
 
                 try (FileOutputStream fileStrm = new FileOutputStream(new File(fileName));
-                        FSTObjectOutput out = new FSTObjectOutput(fileStrm)) {
-                    out.writeObject(segCtx.getData(), Map.class);
+                        ObjectOutputStream out = new ObjectOutputStream(fileStrm)) {
+                    out.writeObject(segCtx.getData());
 
                 } catch (Exception ex) {
                     LOGGER.log(Level.SEVERE, null, ex);
