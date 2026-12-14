@@ -1,22 +1,14 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package io.github.aokush.oasis;
 
-import org.junit.runner.RunWith;
-import org.junit.runners.Suite;
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
 
-/**
- *
- * @author AKuseju
- */
-@RunWith(Suite.class)
-@Suite.SuiteClasses({
-   SegmentedOasisListTest.class,
-   SegmentedOasisMapTest.class
+@Suite
+@SelectClasses({
+    SegmentedOasisListTest.class,
+    SegmentedHashOasisMapTest.class,
+    SegmentedOasisMapImplTest.class
 })
 public class AllTestsSuite {
-    
+
 }

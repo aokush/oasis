@@ -1,8 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package io.github.aokush.oasis.util;
 
 import java.io.File;
@@ -13,24 +8,35 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- *
- * @author AKuseju
+ * Utility methods for working with persisted segment files.
  */
 public class Utilities {
 
-    private static final Logger LOGGER = Logger.getLogger(Utilities.class.getName());
-    
-    public static final String[] SPECIAL_CHARS = {",", ":", " "};
-    public static final String REPLACEMENT_CHAR = "_";
-    
     /**
-     * 
-     * @param input
-     * @param replacment
-     * @return 
+     * The characters replaced by {@link #replaceSpecialChars(String, String)}.
+     */
+    public static final String[] SPECIAL_CHARS = {",", ":", " "};
+    /**
+     * The default replacement for special characters.
+     */
+    public static final String REPLACEMENT_CHAR = "_";
+    private static final Logger LOGGER = Logger.getLogger(Utilities.class.getName());
+
+    /**
+     * Creates an instance of this utility class.
+     */
+    public Utilities() {
+    }
+
+    /**
+     * Replaces every special character in the given input with the given replacement.
+     *
+     * @param input the string to process
+     * @param replacment the replacement for each special character
+     * @return the processed string
      */
     public static String replaceSpecialChars(String input, String replacment) {
-        
+
         StringBuilder builder = new StringBuilder(input);
         int ndx;
 
@@ -39,24 +45,27 @@ public class Utilities {
                 builder.replace(ndx, ndx + 1, replacment);
             }
         }
-        
+
         return builder.toString();
-        
+
     }
-    
+
     /**
-     * 
-     * @param input
-     * @return 
+     * Replaces every special character in the given input with the default replacement.
+     *
+     * @param input the string to process
+     * @return the processed string
      */
-    public static String replaceSpecialChars(String input) {                        
+    public static String replaceSpecialChars(String input) {
         return replaceSpecialChars(input, REPLACEMENT_CHAR);
-        
+
     }
-    
+
     /**
-     * 
-     * @param folder 
+     * Recursively deletes the given folder and its contents, falling back to
+     * delete-on-exit when a file cannot be deleted immediately.
+     *
+     * @param folder the folder to delete
      */
     public static void rmdir(final File folder) {
         // check if folder file is a real folder
@@ -72,21 +81,24 @@ public class Utilities {
 
                     if (!tmpF.delete()) {
                         tmpF.deleteOnExit();
-                        //       System.out.println("can't delete file : " + tmpF);
                     }
                 }
             }
 
             if (!folder.delete()) {
-                  //   System.out.println("can't delete folder : " + folder);
                 folder.deleteOnExit();
             }
         }
     }
 
+    /**
+     * Deletes the given segment files, falling back to delete-on-exit on failure.
+     *
+     * @param segmentToDel the segment files to delete
+     */
     public static void deleteSegFiles(List<String> segmentToDel) {
 
-        if (!segmentToDel.isEmpty()) {            
+        if (!segmentToDel.isEmpty()) {
             segmentToDel.forEach(file -> {
 
                 File toDelete = new File(file);
