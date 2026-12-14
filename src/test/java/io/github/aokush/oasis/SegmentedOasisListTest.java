@@ -401,7 +401,7 @@ public class SegmentedOasisListTest {
         instance.add(2);
         instance.add(1);
 
-        instance.remove(new Integer(1));
+        instance.remove(Integer.valueOf(1));
 
         int expResult = 3;
         int result = instance.size();
@@ -419,7 +419,7 @@ public class SegmentedOasisListTest {
         instance.add(1);
         instance.add(1);
 
-        instance.remove(new Integer(1));
+        instance.remove(Integer.valueOf(1));
 
         int expResult = 2;
         int result = instance.get(0);
@@ -477,7 +477,7 @@ public class SegmentedOasisListTest {
         instance.add(1);
         instance.add(1);
 
-        instance.remove(new Integer(1));
+        instance.remove(Integer.valueOf(1));
 
         int expResult = 5;
         int result = instance.size();
@@ -498,7 +498,7 @@ public class SegmentedOasisListTest {
         instance.add(1);
         instance.add(3);
 
-        instance.remove(new Integer(3));
+        instance.remove(Integer.valueOf(3));
 
         int expResult = 2;
         int result = instance.get(0);
@@ -517,7 +517,7 @@ public class SegmentedOasisListTest {
         instance.add(1);
         instance.add(4);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
 
         boolean expResult = true;
         boolean result = instance.containsAll(c);
@@ -596,7 +596,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
 
         boolean expResult = true;
         boolean result = instance.addAll(c);
@@ -614,7 +614,7 @@ public class SegmentedOasisListTest {
         instance.add(2);
         instance.add(2);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
 
         boolean expResult = true;
         boolean result = instance.addAll(c);
@@ -631,7 +631,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
 
         boolean expResult = true;
         boolean result = instance.addAll(1, c);
@@ -648,7 +648,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
         instance.addAll(1, c);
 
         int expResult = 5;
@@ -666,7 +666,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
         instance.addAll(1, c);
 
         List expResult = Arrays.asList(3, 1, 2, 3, 2);
@@ -689,7 +689,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
 
         boolean expResult = true;
         boolean result = instance.addAll(1, c);
@@ -710,7 +710,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
         instance.addAll(1, c);
 
         int expResult = 9;
@@ -732,7 +732,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(1, 2, 3);
+        Collection<Integer> c = Arrays.asList(1, 2, 3);
         instance.addAll(1, c);
 
         List expResult = Arrays.asList(3, 1, 2, 3, 2, 3, 2, 3, 2);

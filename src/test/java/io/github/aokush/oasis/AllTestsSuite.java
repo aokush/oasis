@@ -6,7 +6,8 @@ import org.junit.platform.suite.api.Suite;
 @Suite
 @SelectClasses({
     SegmentedOasisListTest.class,
-    SegmentedOasisMapTest.class
+    SegmentedHashOasisMapTest.class,
+    SegmentedOasisMapImplTest.class
 })
 public class AllTestsSuite {
 

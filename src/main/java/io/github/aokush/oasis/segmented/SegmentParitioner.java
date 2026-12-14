@@ -7,6 +7,12 @@ package io.github.aokush.oasis.segmented;
  */
 public interface SegmentParitioner {
 
+    /**
+     * Returns the segment hash for the given item.
+     *
+     * @param item the item to hash
+     * @return the segment hash
+     */
     String getSegmentHash(Object item);
 
 }

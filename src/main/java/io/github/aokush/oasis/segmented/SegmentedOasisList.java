@@ -39,76 +39,79 @@ import java.util.logging.Logger;
  * An instance of this class is not thread-safe.
  *
  * @author AKuseju
- * @param <E>
+ * @param <E> the type of elements
  */
 public class SegmentedOasisList<E extends Serializable>
         implements OasisList<E>, SegmentedOasisCollection, Serializable {
 
+    /**
+     * Prefix of the directory names under which list segments are persisted.
+     */
     public static final String PERSISTED_SEGMENT_STORE_PREFIX = "oasis-lists-";
     private static final Logger LOGGER = Logger.getLogger(SegmentedOasisList.class.getName());
 
-    /*
-     * A shared store for all instances in the same process
+    /**
+     * A shared store for all instances in the same process.
      */
     private static final File STORE;
 
-    /*
-     * Holds a Queue of directories to remove when the jvm exists
+    /**
+     * Holds a Queue of directories to remove when the jvm exists.
      */
     private static final ConcurrentLinkedQueue<String> DIRECTORIES_TO_CLEAN = new ConcurrentLinkedQueue<>();
 
-    /*
-     * The number of items stored in this instance
+    /**
+     * The number of items stored in this instance.
      */
     private int size;
 
-    /*
-     * The path to store for this instance
+    /**
+     * The path to store for this instance.
      */
     private String storagePath;
 
-    /*
-     * Max number of item to be stored in primary memory store
+    /**
+     * Max number of item to be stored in primary memory store.
      */
     private int itemsStoredInMemory;
 
-    /*
-     * Max number of item to be stored in each segment
+    /**
+     * Max number of item to be stored in each segment.
      */
     private int itemsStoredIneachSegment;
 
-    /*
-     * primary memory store
+    /**
+     * primary memory store.
      */
     private List<E> memoryStore = new ArrayList<>();
 
-    /*
-     * Segment store
+    /**
+     * Segment store.
      */
     private SegmentContext<List<E>> newSegment;
 
-    /*
-     * A list for tracking the file names of the persisted segments
+    /**
+     * A list for tracking the file names of the persisted segments.
      */
     private List<String> persistedSegTracker = new ArrayList<>();
 
-    /*
-     * A numerical id appended to sgement file name to create a unique file
+    /**
+     * A numerical id appended to segment file name to create a unique file.
      */
     private int numberId;
 
-    /*
-     * Is the cache enabled
+    /**
+     * Is the cache enabled.
      */
     private boolean isCached;
 
-    /*
-     * Has this instance been marked for destruction
+    /**
+     * Has this instance been marked for destruction.
      */
     private boolean isDestroyed;
 
-    /*
-     * A simple cache for tracking persisted segments loaded into memory
+    /**
+     * A simple cache for tracking persisted segments loaded into memory.
      */
     private Map<String, SegmentContext> cache;
 
@@ -127,9 +130,7 @@ public class SegmentedOasisList<E extends Serializable>
 
             @Override
             public void run() {
-                for (String dir : DIRECTORIES_TO_CLEAN) {
-                    Utilities.rmdir(new File(dir));
-                }
+                cleanupDirectoriesOnExit();
             }
         });
     }
@@ -150,7 +151,7 @@ public class SegmentedOasisList<E extends Serializable>
      * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#SEGMENT_SIZE 50000}
      * segment size.
      *
-     * @param itemsStoredInMemory
+     * @param itemsStoredInMemory the maximum number of items stored in memory
      */
     public SegmentedOasisList(int itemsStoredInMemory) {
         this(itemsStoredInMemory, SEGMENT_SIZE);
@@ -159,8 +160,8 @@ public class SegmentedOasisList<E extends Serializable>
     /**
      * Creates an instance with a custom number for items in memory and segment size.
      *
-     * @param itemsStoredInMemory
-     * @param segmentSize
+     * @param itemsStoredInMemory the maximum number of items stored in memory
+     * @param segmentSize the maximum number of items stored in each segment
      */
     public SegmentedOasisList(int itemsStoredInMemory, int segmentSize) {
         this.itemsStoredInMemory = itemsStoredInMemory;
@@ -173,7 +174,7 @@ public class SegmentedOasisList<E extends Serializable>
      * Creates an instance with a default number for items in memory and segment
      * size. Segments are stored in the location provided as arguments.
      *
-     * @param diskStorePath
+     * @param diskStorePath the path of the directory used to store persisted segments
      */
     public SegmentedOasisList(String diskStorePath) {
         this(OJBECT_COUNT_IN_MEMORY, SEGMENT_SIZE, diskStorePath);
@@ -183,7 +184,7 @@ public class SegmentedOasisList<E extends Serializable>
      * Creates an instance with a default number for items in memory and segment
      * size. Segments are stored in the location provided as arguments.
      *
-     * @param diskStorePath
+     * @param diskStorePath the path of the directory used to store persisted segments
      */
     public SegmentedOasisList(File diskStorePath) {
         this(OJBECT_COUNT_IN_MEMORY, SEGMENT_SIZE, diskStorePath.getAbsolutePath());
@@ -193,9 +194,9 @@ public class SegmentedOasisList<E extends Serializable>
      * Creates an instance with a custom number for items in memory, segment size
      * and stored ocation provided as arguments.
      *
-     * @param itemsStoredInMemory
-     * @param segmentSize
-     * @param diskStorePath
+     * @param itemsStoredInMemory the maximum number of items stored in memory
+     * @param segmentSize the maximum number of items stored in each segment
+     * @param diskStorePath the path of the directory used to store persisted segments
      */
     public SegmentedOasisList(int itemsStoredInMemory, int segmentSize, File diskStorePath) {
         this(itemsStoredInMemory, segmentSize, diskStorePath.getAbsolutePath());
@@ -205,9 +206,9 @@ public class SegmentedOasisList<E extends Serializable>
      * Creates an instance with a custom number for items in memory, segment size
      * and stored ocation provided as arguments.
      *
-     * @param itemsStoredInMemory
-     * @param segmentSize
-     * @param diskStorePath
+     * @param itemsStoredInMemory the maximum number of items stored in memory
+     * @param segmentSize the maximum number of items stored in each segment
+     * @param diskStorePath the path of the directory used to store persisted segments
      */
     public SegmentedOasisList(int itemsStoredInMemory, int segmentSize, String diskStorePath) {
         this.itemsStoredInMemory = itemsStoredInMemory;
@@ -363,26 +364,22 @@ public class SegmentedOasisList<E extends Serializable>
         checkIfDestroyed();
         List<E> elems = null;
 
-        try {
-            T t = null;
-            E e = (E) t;
+        // The former ClassCastException catch here was unreachable: the only
+        // cast in the try block was of a null reference, and the element
+        // copies perform no casts. ArrayStoreException for an incompatible
+        // array argument still propagates from Collection.toArray below.
+        if (!isEmpty()) {
+            elems = new ArrayList<>(size);
+            elems.addAll(memoryStore);
 
-            if (!isEmpty()) {
-                elems = new ArrayList<>(size);
-                elems.addAll(memoryStore);
-
-                for (String fileName : persistedSegTracker) {
-                    elems.addAll(getSegment(fileName).getData());
-                }
-
-                if (newSegment != null) {
-                    elems.addAll(newSegment.getData());
-                }
-
+            for (String fileName : persistedSegTracker) {
+                elems.addAll(getSegment(fileName).getData());
             }
 
-        } catch (ClassCastException e) {
-            throw new ArrayStoreException("Argument not compatible");
+            if (newSegment != null) {
+                elems.addAll(newSegment.getData());
+            }
+
         }
 
         return elems != null ? elems.toArray(a) : a;
@@ -652,7 +649,7 @@ public class SegmentedOasisList<E extends Serializable>
                     Files.deleteIfExists(file.toPath());
                 } catch (IOException ex) {
                     LOGGER.log(Level.WARNING,
-                            String.format("Unable to delete %s. Will try to delete on prograsm termination ",
+                            String.format("Unable to delete %s. Will try to delete on program termination ",
                                     file.getAbsolutePath()));
                 }
             }
@@ -1051,12 +1048,15 @@ public class SegmentedOasisList<E extends Serializable>
             }
 
         } else {
-            throw new IndexOutOfBoundsException(String.format("Index range % to %s is invalid", fromIndex, toIndex));
+            throw new IndexOutOfBoundsException(
+                    String.format("Index range %d to %s is invalid", fromIndex, toIndex));
         }
 
         return previous;
     }
 
+    // R-04: finalize() retained intentionally; migration to Cleaner deferred to follow-up PR.
+    @SuppressWarnings("removal")
     @Override
     protected void finalize() throws Throwable {
         cleanup();
@@ -1115,6 +1115,17 @@ public class SegmentedOasisList<E extends Serializable>
     }
 
     /**
+     * Removes the backing directories of all live instances. Invoked by the
+     * JVM shutdown hook; extracted so tests can exercise the cleanup without
+     * exiting the JVM. Behavior is unchanged.
+     */
+    static void cleanupDirectoriesOnExit() {
+        for (String dir : DIRECTORIES_TO_CLEAN) {
+            Utilities.rmdir(new File(dir));
+        }
+    }
+
+    /**
      * {@link io.github.aokush.oasis.segmented.SegmentedOasisCollection#destroy()
      * SegmentedOasisCollection.destroy()}.
      */
@@ -1139,6 +1150,12 @@ public class SegmentedOasisList<E extends Serializable>
         }
     }
 
+    /**
+     * Writes this instance to the given stream (serialization hook).
+     *
+     * @param stream the stream to write to
+     * @throws IOException if writing fails
+     */
     private void writeObject(java.io.ObjectOutputStream stream) throws IOException {
 
         stream.writeInt(itemsStoredInMemory);
@@ -1155,6 +1172,13 @@ public class SegmentedOasisList<E extends Serializable>
 
     }
 
+    /**
+     * Restores this instance from the given stream (deserialization hook).
+     *
+     * @param stream the stream to read from
+     * @throws IOException if reading fails
+     * @throws ClassNotFoundException if a serialized class cannot be found
+     */
     private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
 
         itemsStoredInMemory = stream.readInt();
@@ -1403,6 +1427,11 @@ public class SegmentedOasisList<E extends Serializable>
 
     }
 
+    /**
+     * Returns the number of items currently held in memory.
+     *
+     * @return the number of items in memory
+     */
     public int itemInMem() {
         return memoryStore.size();
     }
@@ -1433,34 +1462,21 @@ public class SegmentedOasisList<E extends Serializable>
             return false;
         }
 
-        try {
-            final SegmentedOasisList<? extends E> other = (SegmentedOasisList<? extends E>) obj;
+        // The former ClassCastException fallback loop here was unreachable:
+        // the getClass() guard above already rejects every object that is
+        // not a SegmentedOasisList, so the cast below cannot fail.
+        final SegmentedOasisList<? extends E> other = (SegmentedOasisList<? extends E>) obj;
 
-            if (this.size != other.size) {
-                return false;
-            }
-            if (!Objects.equals(this.memoryStore, other.memoryStore)) {
-                return false;
-            }
-            if (!Objects.equals(this.newSegment, other.newSegment)) {
-                return false;
-            }
-
-        } catch (ClassCastException cce) {
-
-            try {
-                final List<? extends E> other = (List<? extends E>) obj;
-
-                for (int i = 0; i < other.size(); i++) {
-                    if (!Objects.equals(other.get(i), get(i))) {
-                        return false;
-                    }
-                }
-
-            } catch (ClassCastException cce2) {
-                return false;
-            }
+        if (this.size != other.size) {
+            return false;
         }
+        if (!Objects.equals(this.memoryStore, other.memoryStore)) {
+            return false;
+        }
+        if (!Objects.equals(this.newSegment, other.newSegment)) {
+            return false;
+        }
+
         return true;
     }
 
@@ -1514,7 +1530,7 @@ public class SegmentedOasisList<E extends Serializable>
                 } catch (IOException ex) {
                     file.deleteOnExit();
                     LOGGER.log(Level.WARNING,
-                            String.format("Unable to delete %s. Will try to delete on prograsm termination ",
+                            String.format("Unable to delete %s. Will try to delete on program termination ",
                                     file.getAbsolutePath()));
                 }
             }
@@ -1536,7 +1552,7 @@ public class SegmentedOasisList<E extends Serializable>
         // Logger
         // .getLogger(SegmentedOasisMap.class
         // .getName()).log(Level.WARNING, String.format("Unable to delete %s. Will try
-        // to delete on prograsm termination ", file.getAbsolutePath()));
+        // to delete on program termination ", file.getAbsolutePath()));
         // }
         // }
         // });

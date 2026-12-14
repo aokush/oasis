@@ -2,7 +2,7 @@ package io.github.aokush.oasis;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import io.github.aokush.oasis.segmented.SegmentedHashOasisMap;
+import io.github.aokush.oasis.segmented.SegmentedOasisMap;
 import io.github.aokush.oasis.util.Utilities;
 import java.io.File;
 import java.io.FileInputStream;
@@ -23,7 +23,7 @@ import java.util.stream.IntStream;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 
-public class SegmentedOasisMapTest {
+public class SegmentedOasisMapImplTest {
 
     private static List<File> directoriesToDelete = new ArrayList<>();
 
@@ -43,7 +43,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testIsCacheEnabled_default() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
 
         instance.put(1, 2);
         instance.put(2, 3);
@@ -58,7 +58,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testIsCacheEnabled_enabled() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
 
         instance.enableCache();
         instance.put(1, 2);
@@ -74,7 +74,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testIsCacheEnabled_toggled() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
 
         instance.enableCache();
         instance.put(1, 2);
@@ -91,7 +91,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testSize() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         long expResult = 3L;
 
         instance.put(1, 2);
@@ -108,7 +108,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testSize_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(3, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(3, 2);
         long expResult = 3L;
 
         instance.put(1, 2);
@@ -126,7 +126,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testIsEmpty_Empty() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
         instance.clear();
@@ -141,7 +141,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testIsEmpty_Empty_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -159,7 +159,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testIsEmpty_Not_Empty() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -173,7 +173,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testIsEmpty_Not_Empty_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -190,7 +190,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testContainsKey_Contain() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -204,7 +204,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testContainsKey_Contain_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -221,7 +221,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testContainsKey_Contain_Overflow_Boundary() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -238,7 +238,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testContainsKey_Not_Contain() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -252,7 +252,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testContainsKey_Not_Contain_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -269,7 +269,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testGet_Contains() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -283,7 +283,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testGet_Null() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -295,7 +295,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testGet_Contains_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 4);
         instance.put(3, 5);
@@ -312,7 +312,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testGet_Contains_Overflow_Boundary() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 4);
         instance.put(3, 5);
@@ -329,7 +329,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
 
         Integer expResult = 2;
@@ -342,7 +342,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut_Duplicate() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -361,7 +361,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut_Duplicate_Size() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -380,7 +380,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut_Null_Key() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -397,7 +397,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut_Null_Key_Duplicate() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -416,7 +416,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut_Null_Key_Duplicate_Size() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -435,7 +435,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -452,7 +452,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut_Overflow_Duplicate() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -471,7 +471,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testPut_Size_Overflow_Duplicate() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -490,7 +490,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testRemove_Contains() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -504,7 +504,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testRemove_Contains_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -522,7 +522,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testRemove_Not_Contain() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -534,7 +534,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testRemove_Not_Contain_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -549,7 +549,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testRemove_Contains_Size() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -564,7 +564,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testRemove_Contains_Size_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -582,7 +582,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testRemove_Not_Contain_Size() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 2);
         instance.put(2, 3);
 
@@ -597,7 +597,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testRemove_Not_Contain_Size_overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -620,11 +620,11 @@ public class SegmentedOasisMapTest {
         inputMap.put(1, 2);
         inputMap.put(2, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.putAll(inputMap);
 
-        assertEquals(new Integer(2), instance.get(1));
-        assertEquals(new Integer(3), instance.get(2));
+        assertEquals(Integer.valueOf(2), instance.get(1));
+        assertEquals(Integer.valueOf(3), instance.get(2));
 
     }
 
@@ -641,11 +641,11 @@ public class SegmentedOasisMapTest {
         inputMap.put(4, 3);
         inputMap.put(5, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.putAll(inputMap);
 
-        assertEquals(new Integer(3), instance.get(3));
-        assertEquals(new Integer(3), instance.get(4));
+        assertEquals(Integer.valueOf(3), instance.get(3));
+        assertEquals(Integer.valueOf(3), instance.get(4));
 
     }
 
@@ -659,7 +659,7 @@ public class SegmentedOasisMapTest {
         inputMap.put(1, 2);
         inputMap.put(2, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.putAll(inputMap);
 
         assertEquals(inputMap.size(), instance.size());
@@ -679,7 +679,7 @@ public class SegmentedOasisMapTest {
         inputMap.put(4, 3);
         inputMap.put(5, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.putAll(inputMap);
 
         assertEquals(inputMap.size(), instance.size());
@@ -696,12 +696,12 @@ public class SegmentedOasisMapTest {
         inputMap.put(1, 2);
         inputMap.put(2, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.putAll(inputMap);
 
-        assertEquals(new Integer(2), instance.get(1));
-        assertEquals(new Integer(3), instance.get(2));
+        assertEquals(Integer.valueOf(2), instance.get(1));
+        assertEquals(Integer.valueOf(3), instance.get(2));
 
     }
 
@@ -718,11 +718,11 @@ public class SegmentedOasisMapTest {
         inputMap.put(4, 3);
         inputMap.put(5, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(4, 4);
         instance.putAll(inputMap);
 
-        assertEquals(new Integer(3), instance.get(4));
+        assertEquals(Integer.valueOf(3), instance.get(4));
 
     }
 
@@ -739,11 +739,11 @@ public class SegmentedOasisMapTest {
         inputMap.put(4, 3);
         inputMap.put(5, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(5, 4);
         instance.putAll(inputMap);
 
-        assertEquals(new Integer(3), instance.get(5));
+        assertEquals(Integer.valueOf(3), instance.get(5));
 
     }
 
@@ -757,7 +757,7 @@ public class SegmentedOasisMapTest {
         inputMap.put(1, 2);
         inputMap.put(2, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
         instance.putAll(inputMap);
@@ -780,7 +780,7 @@ public class SegmentedOasisMapTest {
         inputMap.put(4, 3);
         inputMap.put(5, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(2, 4);
         instance.put(6, 5);
         instance.putAll(inputMap);
@@ -795,7 +795,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testClear() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -808,7 +808,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testClear_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -825,7 +825,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testKeySet() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -843,7 +843,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testKeySet_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 3);
         instance.put(3, 3);
@@ -867,7 +867,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testValues() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -887,7 +887,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testValues_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -912,7 +912,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testValues_Size() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -927,7 +927,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testValues_Size_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -945,13 +945,13 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testEntrySet() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
         Set<Map.Entry<Integer, Integer>> expResult = new HashSet<>();
-        expResult.add(new SimpleEntry(2, 4));
-        expResult.add(new SimpleEntry(3, 5));
+        expResult.add(new SimpleEntry<Integer, Integer>(2, 4));
+        expResult.add(new SimpleEntry<Integer, Integer>(3, 5));
 
         Set<Map.Entry<Integer, Integer>> result = instance.entrySet();
         assertEquals(expResult, result);
@@ -963,7 +963,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testEntrySet_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -971,11 +971,11 @@ public class SegmentedOasisMapTest {
         instance.put(5, 3);
 
         Set<Map.Entry<Integer, Integer>> expResult = new HashSet<>();
-        expResult.add(new SimpleEntry(1, 2));
-        expResult.add(new SimpleEntry(2, 7));
-        expResult.add(new SimpleEntry(3, 3));
-        expResult.add(new SimpleEntry(4, 4));
-        expResult.add(new SimpleEntry(5, 3));
+        expResult.add(new SimpleEntry<Integer, Integer>(1, 2));
+        expResult.add(new SimpleEntry<Integer, Integer>(2, 7));
+        expResult.add(new SimpleEntry<Integer, Integer>(3, 3));
+        expResult.add(new SimpleEntry<Integer, Integer>(4, 4));
+        expResult.add(new SimpleEntry<Integer, Integer>(5, 3));
 
         Set<Map.Entry<Integer, Integer>> result = instance.entrySet();
         assertEquals(expResult, result);
@@ -987,7 +987,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testEntrySet_Size() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -1001,7 +1001,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testEntrySet_Size_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -1017,7 +1017,7 @@ public class SegmentedOasisMapTest {
      * Test of containsValue method, of class SegmentedOasisMap.
      */
     public void testContainsValue_Contains() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -1029,7 +1029,7 @@ public class SegmentedOasisMapTest {
      * Test of containsValue method, of class SegmentedOasisMap.
      */
     public void testContainsValue_Contains_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -1045,7 +1045,7 @@ public class SegmentedOasisMapTest {
      */
     @Test
     public void testContainsValue_Contains_Overflow_Boundary() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -1060,7 +1060,7 @@ public class SegmentedOasisMapTest {
      * Test of containsValue method, of class SegmentedOasisMap.
      */
     public void testContainsValue_No_Value() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -1072,7 +1072,7 @@ public class SegmentedOasisMapTest {
      * Test of containsValue method, of class SegmentedOasisMap.
      */
     public void testContainsValue_No_Value_Overflow() {
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -1093,7 +1093,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(file);
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -1114,7 +1114,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -1138,7 +1138,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(file.getAbsolutePath());
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(file.getAbsolutePath());
         instance.put(2, 4);
         instance.put(3, 5);
 
@@ -1159,7 +1159,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file.getAbsolutePath());
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file.getAbsolutePath());
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
@@ -1178,23 +1178,25 @@ public class SegmentedOasisMapTest {
      * Test of Persistence, of class SegmentedOasisMap.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_size() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
-        SegmentedHashOasisMap<Integer, Integer> readInstance;
+        SegmentedOasisMap<Integer, Integer> readInstance;
 
         try (ObjectOutputStream outObjStream = new ObjectOutputStream(new FileOutputStream(file))) {
             outObjStream.writeObject(instance);
         }
 
         try (ObjectInputStream inObjStream = new ObjectInputStream(new FileInputStream(file))) {
-            readInstance = (SegmentedHashOasisMap<Integer, Integer>) inObjStream.readObject();
+            readInstance = (SegmentedOasisMap<Integer, Integer>) inObjStream.readObject();
         }
 
         assertEquals(instance.size(), readInstance.size());
@@ -1205,26 +1207,28 @@ public class SegmentedOasisMapTest {
      * Test of Persistence, of class SegmentedOasisMap.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_size_Overflow() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
         instance.put(4, 4);
         instance.put(5, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> readInstance;
+        SegmentedOasisMap<Integer, Integer> readInstance;
 
         try (ObjectOutputStream outObjStream = new ObjectOutputStream(new FileOutputStream(file))) {
             outObjStream.writeObject(instance);
         }
 
         try (ObjectInputStream inObjStream = new ObjectInputStream(new FileInputStream(file))) {
-            readInstance = (SegmentedHashOasisMap<Integer, Integer>) inObjStream.readObject();
+            readInstance = (SegmentedOasisMap<Integer, Integer>) inObjStream.readObject();
         }
 
         assertEquals(instance.size(), readInstance.size());
@@ -1235,23 +1239,25 @@ public class SegmentedOasisMapTest {
      * Test of Persistence, of class SegmentedOasisMap.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_Elements() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(2, 4);
         instance.put(3, 5);
 
-        SegmentedHashOasisMap<Integer, Integer> readInstance;
+        SegmentedOasisMap<Integer, Integer> readInstance;
 
         try (ObjectOutputStream outObjStream = new ObjectOutputStream(new FileOutputStream(file))) {
             outObjStream.writeObject(instance);
         }
 
         try (ObjectInputStream inObjStream = new ObjectInputStream(new FileInputStream(file))) {
-            readInstance = (SegmentedHashOasisMap<Integer, Integer>) inObjStream.readObject();
+            readInstance = (SegmentedOasisMap<Integer, Integer>) inObjStream.readObject();
         }
 
         assertEquals(instance.entrySet(), readInstance.entrySet());
@@ -1262,26 +1268,28 @@ public class SegmentedOasisMapTest {
      * Test of Persistence, of class SegmentedOasisMap.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_Elements_Overflow() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
         instance.put(4, 4);
         instance.put(5, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> readInstance;
+        SegmentedOasisMap<Integer, Integer> readInstance;
 
         try (ObjectOutputStream outObjStream = new ObjectOutputStream(new FileOutputStream(file))) {
             outObjStream.writeObject(instance);
         }
 
         try (ObjectInputStream inObjStream = new ObjectInputStream(new FileInputStream(file))) {
-            readInstance = (SegmentedHashOasisMap<Integer, Integer>) inObjStream.readObject();
+            readInstance = (SegmentedOasisMap<Integer, Integer>) inObjStream.readObject();
         }
 
         assertEquals(instance.entrySet(), readInstance.entrySet());
@@ -1292,6 +1300,8 @@ public class SegmentedOasisMapTest {
      * Test of Persistence, of class SegmentedOasisMap.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_Custom_Store() throws Exception {
 
         File file = new File(System.getProperty("java.io.tmpdir") + File.separator
@@ -1302,18 +1312,18 @@ public class SegmentedOasisMapTest {
         File saveToFile = File.createTempFile("oasis-collection-test-persistence", "");
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(file);
         instance.put(2, 4);
         instance.put(3, 5);
 
-        SegmentedHashOasisMap<Integer, Integer> readInstance;
+        SegmentedOasisMap<Integer, Integer> readInstance;
 
         try (ObjectOutputStream outObjStream = new ObjectOutputStream(new FileOutputStream(saveToFile))) {
             outObjStream.writeObject(instance);
         }
 
         try (ObjectInputStream inObjStream = new ObjectInputStream(new FileInputStream(saveToFile))) {
-            readInstance = (SegmentedHashOasisMap<Integer, Integer>) inObjStream.readObject();
+            readInstance = (SegmentedOasisMap<Integer, Integer>) inObjStream.readObject();
         }
 
         Entry<Integer, Integer> temp;
@@ -1329,6 +1339,8 @@ public class SegmentedOasisMapTest {
      * Test of Persistence, of class SegmentedOasisMap.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_Custom_Store_Overflow() throws Exception {
 
         File file = new File(System.getProperty("java.io.tmpdir") + File.separator
@@ -1339,21 +1351,21 @@ public class SegmentedOasisMapTest {
         File saveToFile = File.createTempFile("oasis-collection-test-persistence", "");
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.put(1, 2);
         instance.put(2, 7);
         instance.put(3, 3);
         instance.put(4, 4);
         instance.put(5, 3);
 
-        SegmentedHashOasisMap<Integer, Integer> readInstance;
+        SegmentedOasisMap<Integer, Integer> readInstance;
 
         try (ObjectOutputStream outObjStream = new ObjectOutputStream(new FileOutputStream(saveToFile))) {
             outObjStream.writeObject(instance);
         }
 
         try (ObjectInputStream inObjStream = new ObjectInputStream(new FileInputStream(saveToFile))) {
-            readInstance = (SegmentedHashOasisMap<Integer, Integer>) inObjStream.readObject();
+            readInstance = (SegmentedOasisMap<Integer, Integer>) inObjStream.readObject();
         }
 
         Entry<Integer, Integer> temp;
@@ -1376,7 +1388,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.enableCache();
         instance.put(1, 1);
         instance.put(2, 2);
@@ -1408,7 +1420,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1437,7 +1449,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.enableCache();
         instance.put(1, 1);
         instance.put(2, 2);
@@ -1470,7 +1482,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1501,7 +1513,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.enableCache();
         instance.put(1, 1);
         instance.put(2, 2);
@@ -1533,7 +1545,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1562,7 +1574,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.enableCache();
         instance.put(1, 1);
         instance.put(2, 2);
@@ -1595,7 +1607,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1626,7 +1638,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.enableCache();
         instance.put(1, 1);
         instance.put(2, 2);
@@ -1658,7 +1670,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1687,7 +1699,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.enableCache();
         instance.put(1, 1);
         instance.put(2, 2);
@@ -1720,7 +1732,7 @@ public class SegmentedOasisMapTest {
         file.mkdirs();
         file.deleteOnExit();
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2, file);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2, file);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1746,7 +1758,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1765,7 +1777,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Size() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1781,7 +1793,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Size_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1800,7 +1812,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_IsEmpty() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1816,7 +1828,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_IsEmpty_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1835,7 +1847,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_ContainsKey() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1851,7 +1863,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_ContainsKey_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1870,7 +1882,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_ContainsValue() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1886,7 +1898,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_ContainsValue_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1905,7 +1917,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Get() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1921,7 +1933,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Get_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1940,7 +1952,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Put() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1956,7 +1968,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Put_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1975,7 +1987,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Remove() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -1991,7 +2003,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Remove_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2010,7 +2022,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Clear() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2026,7 +2038,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Clear_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2045,7 +2057,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_PutAll() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2061,7 +2073,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_PutAll_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2080,7 +2092,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Keyset() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2096,7 +2108,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Keyset_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2115,7 +2127,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Values() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2131,7 +2143,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Values_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2150,7 +2162,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_EntrySet() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2166,7 +2178,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_EntrySet_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2185,7 +2197,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_EnableCache() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2201,7 +2213,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_DisableCache_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2220,7 +2232,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_DisableCache() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2236,7 +2248,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_EnableCache_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2255,7 +2267,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testCompactFast_One_Sgement_Removed() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(3, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(3, 2);
 
         // 2 persisted segment counts
         IntStream.rangeClosed(1, 8).forEach(it -> instance.put(it, it));
@@ -2276,7 +2288,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testCompactFast_Muliple_Sgements_Removed() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(3, 1);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(3, 1);
 
         // 1 persisted segment counts
         IntStream.rangeClosed(1, 6).forEach(it -> instance.put(it, it));
@@ -2297,7 +2309,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testCompactFast_Sgement_Removed_Item_Order() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(3, 1);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(3, 1);
 
         Map<Integer, Integer> expected = new HashMap<>();
         // 1 persisted segment counts
@@ -2325,7 +2337,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testCompactFast_Sgement_Not_Removed() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(3, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(3, 2);
 
         // 2 persisted segment counts
         IntStream.rangeClosed(1, 8).forEach(it -> instance.put(it, it));
@@ -2345,7 +2357,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Compact() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2361,7 +2373,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_Compact_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2380,7 +2392,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_IsCacheEnabled() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2396,7 +2408,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_IsCacheEnabled_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2415,7 +2427,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_InstanceStore() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2431,7 +2443,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_InstanceStore_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2450,7 +2462,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_PersistedSegmentCount() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>();
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2466,7 +2478,7 @@ public class SegmentedOasisMapTest {
     @Test
     public void testDestroy_PersistedSegmentCount_Overflow() throws Exception {
 
-        SegmentedHashOasisMap<Integer, Integer> instance = new SegmentedHashOasisMap<>(2, 2);
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 2);
         instance.put(1, 1);
         instance.put(2, 2);
         instance.put(3, 3);
@@ -2482,5 +2494,73 @@ public class SegmentedOasisMapTest {
     private void assertNumberFilesInDirectory(String dir, int fileCount) {
         assertEquals(fileCount, new File(dir).listFiles().length);
     }
+
+
+    /**
+     * Test of isEmpty method on empty map (new coverage gap test).
+     */
+    @Test
+    public void testIsEmpty_AfterAdd() {
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
+        instance.put(1, 2);
+        assertFalse(instance.isEmpty());
+    }
+
+    /**
+     * Test of clear method with memoryStore entries (new coverage gap test).
+     */
+    @Test
+    public void testClear_MemoryStore() {
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
+        instance.put(1, 2);
+        instance.put(2, 3);
+        instance.clear();
+        assertTrue(instance.isEmpty());
+        assertEquals(0, instance.size());
+    }
+
+    /**
+     * Test of persistedSegmentCount on empty map (new coverage gap test).
+     */
+    @Test
+    public void testPersistedSegmentCount_Empty() {
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
+        assertEquals(0, instance.persistedSegmentCount());
+    }
+
+    /**
+     * Test of persistedSegmentCount after overflow (new coverage gap test).
+     */
+    @Test
+    public void testPersistedSegmentCount_Overflow() {
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>(2, 1);
+        IntStream.rangeClosed(1, 10).forEach(it -> instance.put(it, it));
+        // With 2 in memory and segment size 1, each item overflows to disk
+        // So after 10 items we should have persisted segments
+        assertTrue(instance.persistedSegmentCount() > 0);
+    }
+
+    /**
+     * Test of destroy then access (new coverage gap test).
+     */
+    @Test
+    public void testDestroy_Then_Access() {
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
+        instance.put(1, 2);
+        instance.destroy();
+        assertThrows(IllegalStateException.class, () -> instance.containsKey(1));
+        assertThrows(IllegalStateException.class, () -> instance.containsValue(2));
+    }
+
+    /**
+     * Test of toString with memoryStore entries (new coverage gap test).
+     */
+    @Test
+    public void testToString_Empty() {
+        SegmentedOasisMap<Integer, Integer> instance = new SegmentedOasisMap<>();
+        String s = instance.toString();
+        assertNotNull(s);
+    }
+
 
 }

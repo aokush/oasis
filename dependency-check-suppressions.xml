@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+    <!--
+      Dependency-Check suppressions for the security-audit profile (R-09).
+      Intentionally empty: findings are fixed, or covered by a dated
+      exception with a tracked follow-up in the Dependency Inventory
+      (research.md R-08, FR-002). Add a <suppress> entry only with a
+      CVE/CWE justification and follow-up; a missing NVD API key blocks
+      merge rather than skipping the audit silently.
+    -->
+</suppressions>

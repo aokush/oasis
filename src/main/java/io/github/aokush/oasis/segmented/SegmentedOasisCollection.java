@@ -4,6 +4,10 @@ import io.github.aokush.oasis.OasisCollection;
 import java.io.File;
 import java.lang.management.ManagementFactory;
 
+/**
+ * A collection persisted in segments on disk, with optional in-memory caching of segments.
+ * Requires Java 21 or later.
+ */
 public interface SegmentedOasisCollection extends OasisCollection {
 
     /**
@@ -25,8 +29,15 @@ public interface SegmentedOasisCollection extends OasisCollection {
      */
     String BASE_DIRECTORY_NAME = "oasis-collection";
 
+    /**
+     * The identifier of the current process, used in store path names.
+     */
     String PROCESS_ID = ManagementFactory.getRuntimeMXBean().getName().split("@")[0];
 
+    /**
+     * The root directory under the temporary directory where the persisted segments of
+     * this process are stored.
+     */
     String BASE_STORE_NAME = System.getProperty("java.io.tmpdir") + File.separator
             + BASE_DIRECTORY_NAME + File.separator + PROCESS_ID + File.separator;
 
@@ -40,6 +51,11 @@ public interface SegmentedOasisCollection extends OasisCollection {
      */
     void disableCache();
 
+    /**
+     * Returns whether the segment cache is enabled.
+     *
+     * @return true if the cache is enabled
+     */
     boolean isCacheEnabled();
 
     /**

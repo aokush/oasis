@@ -8,7 +8,7 @@ import java.util.Objects;
  * additional management features when needed.
  *
  * @author AKuseju
- * @param <K>
+ * @param <K> the type of the wrapped data
  */
 class SegmentContext<K> implements Serializable {
 

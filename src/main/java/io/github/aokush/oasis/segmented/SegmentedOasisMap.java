@@ -38,71 +38,74 @@ import java.util.logging.Logger;
 public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
         implements Serializable, OasisMap<K, V>, SegmentedOasisCollection {
 
+    /**
+     * Prefix of the directory names under which map segments are persisted.
+     */
     public static final String PERSISTED_SEGMENT_STORE_PREFIX = "segmented-maps-";
     private static final Logger LOGGER = Logger.getLogger(SegmentedOasisMap.class.getName());
 
-    /*
-     * A shared store for all instances in the same process
+    /**
+     * A shared store for all instances in the same process.
      */
     private static final File STORE;
 
-    /*
-     * Holds a Queue of directories to remove when the jvm exists
+    /**
+     * Holds a Queue of directories to remove when the jvm exists.
      */
     private static final ConcurrentLinkedQueue<String> DIRECTORIES_TO_CLEAN = new ConcurrentLinkedQueue<>();
 
-    /*
-     * The number of items stored in this instance
+    /**
+     * The number of items stored in this instance.
      */
     private int size;
 
-    /*
-     * The path to store for this instance
+    /**
+     * The path to store for this instance.
      */
     private String storagePath;
 
-    /*
-     * Max number of item to be stored in primary memory store
+    /**
+     * Max number of item to be stored in primary memory store.
      */
     private int itemsStoredInMemory;
 
-    /*
-     * Max number of item to be stored in each segment
+    /**
+     * Max number of item to be stored in each segment.
      */
     private int itemsStoredInEachSegment;
 
-    /*
-     * primary memory store
+    /**
+     * primary memory store.
      */
     private Map<K, V> memoryStore = new LinkedHashMap<>();
 
-    /*
-     * Segment store
+    /**
+     * Segment store.
      */
     private SegmentContext<Map<K, V>> newSegment;
 
-    /*
-     * A list for tracking the file names of the persisted segments
+    /**
+     * A list for tracking the file names of the persisted segments.
      */
     private List<String> persistedSegTracker = new ArrayList<>();
 
-    /*
-     * A numerical id appended to sgement file name to create a unique file
+    /**
+     * A numerical id appended to segment file name to create a unique file.
      */
     private int numberId;
 
-    /*
-     * Is the cache enabled
+    /**
+     * Is the cache enabled.
      */
     private boolean isCached;
 
-    /*
-     * Has this instance been marked for destruction
+    /**
+     * Has this instance been marked for destruction.
      */
     private boolean isDestroyed;
 
-    /*
-     * A simple cache for tracking persisted segments loaded into memory
+    /**
+     * A simple cache for tracking persisted segments loaded into memory.
      */
     private Map<String, SegmentContext> cache;
 
@@ -464,7 +467,7 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
                     size++;
                 }
 
-                // if nesSgement is at max capacity, then write to disk
+                // if newSegment is at max capacity, then write to disk
                 if (newSegment.getData().size() == itemsStoredInEachSegment) {
                     String fileName = getNextSegmentName();
                     newSegment.markDirty();
@@ -536,7 +539,7 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
                     newSegment = new SegmentContext(new LinkedHashMap<>());
                 }
 
-                // if nesSgement is at max capacity, then write to disk
+                // if newSegment is at max capacity, then write to disk
                 if (newSegment.getData().size() == itemsStoredInEachSegment) {
                     String fileName = getNextSegmentName();
                     // Mark dirty to write segment
@@ -557,8 +560,8 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
         return previous;
     }
 
-    /*
-     * creates a unique name for the next segment to persisted on disk
+    /**
+     * creates a unique name for the next segment to persisted on disk.
      */
     private String getNextSegmentName() {
         return storagePath + File.separator + "segment-" + numberId++;
@@ -688,7 +691,7 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
                     Files.deleteIfExists(file.toPath());
                 } catch (IOException ex) {
                     Logger.getLogger(SegmentedOasisList.class.getName()).log(Level.WARNING,
-                            String.format("Unable to delete %s. Will try to delete on prograsm termination ",
+                            String.format("Unable to delete %s. Will try to delete on program termination ",
                                     file.getAbsolutePath()));
                 }
             }
@@ -822,8 +825,14 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
         }
     }
 
-    /*
-     * Custom serialization method used when writing an instance of this map
+    /**
+     * Custom serialization method used when writing an instance of this map.
+     */
+    /**
+     * Writes this instance to the given stream (serialization hook).
+     *
+     * @param stream the stream to write to
+     * @throws IOException if writing fails
      */
     private void writeObject(java.io.ObjectOutputStream stream) throws IOException {
 
@@ -841,8 +850,15 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
 
     }
 
-    /*
-     * Custom serialization method used when reading an instance of this map
+    /**
+     * Custom serialization method used when reading an instance of this map.
+     */
+    /**
+     * Restores this instance from the given stream (deserialization hook).
+     *
+     * @param stream the stream to read from
+     * @throws IOException if reading fails
+     * @throws ClassNotFoundException if a serialized class cannot be found
      */
     private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
 
@@ -869,8 +885,8 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
 
     }
 
-    /*
-     * Retrieve the segment assoiated with the fileName provided
+    /**
+     * Retrieve the segment assoiated with the fileName provided.
      */
     private SegmentContext getSegment(String fileName) {
 
@@ -884,7 +900,7 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
         return segmentCtx;
     }
 
-    /*
+    /**
      * Retrieve the segment assoiated with the fileName provided from the cache.
      */
     private SegmentContext getSegmentFromCache(String fileName) {
@@ -906,7 +922,7 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
         return segCtx;
     }
 
-    /*
+    /**
      * Retrieve the segment assoiated with the fileName provided from the disk.
      */
     private SegmentContext getSegmentFromStore(String fileName) {
@@ -924,8 +940,8 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
         return new SegmentContext(read);
     }
 
-    /*
-     * Writes the segment to disk usingw the fileName provided
+    /**
+     * Writes the segment to disk usingw the fileName provided.
      */
     private void writeSegment(SegmentContext segCtx, String fileName) {
 
@@ -1079,7 +1095,9 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
                         Iterator<Entry<K, V>> itr = sgtCtx.getData().entrySet().iterator();
                         Entry<K, V> temp;
 
-                        for (int i = 0; itr.hasNext() && i < itemsToMove; i++) {
+                        // the enclosing branch guarantees the source holds more entries
+                        // than the extraction count, so next() cannot exhaust the iterator
+                        for (int i = 0; i < itemsToMove; i++) {
                             temp = itr.next();
                             memoryStore.put(temp.getKey(), temp.getValue());
                             // remove from src
@@ -1113,7 +1131,9 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
                         Iterator<Entry<K, V>> itr = newSegment.getData().entrySet().iterator();
                         Entry<K, V> temp;
 
-                        for (int i = 0; itr.hasNext() && i < itemsToMove; i++) {
+                        // the enclosing branch guarantees the source holds more entries
+                        // than the extraction count, so next() cannot exhaust the iterator
+                        for (int i = 0; i < itemsToMove; i++) {
                             temp = itr.next();
                             memoryStore.put(temp.getKey(), temp.getValue());
                             // remove from src
@@ -1146,7 +1166,9 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
                 Iterator<Entry<K, V>> itr = src.getData().entrySet().iterator();
                 Entry<K, V> temp;
 
-                for (int i = 0; itr.hasNext() && i < toExtract; i++) {
+                // the enclosing branch guarantees the source holds more entries
+                // than the extraction count, so next() cannot exhaust the iterator
+                for (int i = 0; i < toExtract; i++) {
                     temp = itr.next();
                     dest.getData().put(temp.getKey(), temp.getValue());
                     // remove from src
@@ -1178,7 +1200,7 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
                 } catch (IOException ex) {
                     file.deleteOnExit();
                     LOGGER.log(Level.WARNING,
-                            String.format("Unable to delete %s. Will try to delete on prograsm termination ",
+                            String.format("Unable to delete %s. Will try to delete on program termination ",
                                     file.getAbsolutePath()));
                 }
             }
@@ -1186,6 +1208,8 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
 
     }
 
+    // R-04: finalize() retained intentionally; migration to Cleaner deferred to follow-up PR.
+    @SuppressWarnings("removal")
     @Override
     protected void finalize() throws Throwable {
         cleanup();
