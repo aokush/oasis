@@ -42,6 +42,19 @@ public class SegmentedHashOasisMap<K extends Serializable, V extends Serializabl
      * Prefix of the directory names under which map segments are persisted.
      */
     public static final String PERSISTED_SEGMENT_STORE_PREFIX = "segmented-maps-";
+    /**
+     * The shutdown hook removing registered directories at JVM exit.
+     * Held in a field so tests can invoke it deterministically instead of
+     * depending on hook execution racing coverage-agent exit dumps.
+     */
+    static final Thread SHUTDOWN_HOOK = new Thread() {
+
+        @Override
+        public void run() {
+            cleanupDirectoriesOnExit();
+        }
+    };
+
     private static final Logger LOGGER = Logger.getLogger(SegmentedHashOasisMap.class.getName());
 
     /**
@@ -120,14 +133,7 @@ public class SegmentedHashOasisMap<K extends Serializable, V extends Serializabl
     // A shutdown hook to remove all created directories and files
     // for all instances of SegmentedOasisMap when the jvm is exiting
     static {
-        Runtime.getRuntime().addShutdownHook(new Thread() {
-
-            @Override
-            public void run() {
-                cleanupDirectoriesOnExit();
-            }
-
-        });
+        Runtime.getRuntime().addShutdownHook(SHUTDOWN_HOOK);
     }
 
     /**

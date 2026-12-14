@@ -1814,6 +1814,11 @@ public class SegmentedMapsCoverageTest {
         SegmentedOasisMap.cleanupDirectoriesOnExit();
 
         assertFalse(Files.exists(dir));
+
+        java.nio.file.Path dir2 = Files.createTempDirectory("oasis-hook-");
+        queue.add(dir2.toAbsolutePath().toString());
+        SegmentedOasisMap.SHUTDOWN_HOOK.run();
+        assertFalse(Files.exists(dir2));
     }
 
     /**
@@ -1834,5 +1839,10 @@ public class SegmentedMapsCoverageTest {
         SegmentedHashOasisMap.cleanupDirectoriesOnExit();
 
         assertFalse(Files.exists(dir));
+
+        java.nio.file.Path dir2 = Files.createTempDirectory("oasis-hook-");
+        queue.add(dir2.toAbsolutePath().toString());
+        SegmentedHashOasisMap.SHUTDOWN_HOOK.run();
+        assertFalse(Files.exists(dir2));
     }
 }
