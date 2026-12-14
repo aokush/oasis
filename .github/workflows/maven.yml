@@ -45,7 +45,14 @@ jobs:
         distribution: temurin
         cache: maven
     - name: Run OWASP Dependency Check
-      run: ./mvnw -B dependency-check:check -Psecurity-audit
+      env:
+        NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+      run: |
+        if [ -z "$NVD_API_KEY" ]; then
+          echo "::error::NVD_API_KEY secret is not set; the security audit must not be silently skipped (see research.md R-09)."
+          exit 1
+        fi
+        ./mvnw -B dependency-check:check -Psecurity-audit
     - name: Upload Dependency Check report
       if: always()
       uses: actions/upload-artifact@v4
