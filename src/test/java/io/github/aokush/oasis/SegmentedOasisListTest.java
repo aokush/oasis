@@ -536,7 +536,7 @@ public class SegmentedOasisListTest {
         instance.add(1);
         instance.add(4);
 
-        Collection c = Arrays.asList(1, 2, 5);
+        Collection<Integer> c = Arrays.asList(1, 2, 5);
 
         boolean expResult = false;
         boolean result = instance.containsAll(c);
@@ -558,7 +558,7 @@ public class SegmentedOasisListTest {
         instance.add(4);
         instance.add(7);
 
-        Collection c = Arrays.asList(3, 4, 5, 7);
+        Collection<Integer> c = Arrays.asList(3, 4, 5, 7);
 
         boolean expResult = true;
         boolean result = instance.containsAll(c);
@@ -580,7 +580,7 @@ public class SegmentedOasisListTest {
         instance.add(4);
         instance.add(7);
 
-        Collection c = Arrays.asList(1, 2, 5, 8);
+        Collection<Integer> c = Arrays.asList(1, 2, 5, 8);
 
         boolean expResult = false;
         boolean result = instance.containsAll(c);
@@ -755,7 +755,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         boolean expectedResult = true;
         boolean result = instance.removeAll(c);
 
@@ -776,7 +776,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         instance.removeAll(c);
 
         int expectedResult = 0;
@@ -798,7 +798,7 @@ public class SegmentedOasisListTest {
         instance.add(1);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         instance.removeAll(c);
 
         int expectedResult = 1;
@@ -819,7 +819,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         boolean expectedResult = true;
         boolean result = instance.removeAll(c);
 
@@ -840,7 +840,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         instance.removeAll(c);
 
         int expectedResult = 0;
@@ -862,7 +862,7 @@ public class SegmentedOasisListTest {
         instance.add(1);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         instance.removeAll(c);
 
         int expectedResult = 1;
@@ -883,7 +883,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         boolean expectedResult = true;
         boolean result = instance.retainAll(c);
 
@@ -903,7 +903,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         instance.retainAll(c);
 
         int expectedResult = 5;
@@ -923,7 +923,7 @@ public class SegmentedOasisListTest {
         instance.add(1);
         instance.add(1);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         instance.retainAll(c);
 
         int expectedResult = 0;
@@ -944,7 +944,7 @@ public class SegmentedOasisListTest {
         instance.add(3);
         instance.add(2);
 
-        Collection c = Arrays.asList(2, 3);
+        Collection<Integer> c = Arrays.asList(2, 3);
         boolean expectedResult = true;
         boolean result = instance.retainAll(c);
 
@@ -959,7 +959,7 @@ public class SegmentedOasisListTest {
     public void testRetainAll_Size_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
 
-        Collection c = Arrays.asList(3, 2, 3, 2, 3, 1, 2);
+        Collection<Integer> c = Arrays.asList(3, 2, 3, 2, 3, 1, 2);
         instance.addAll(c);
 
         c = Arrays.asList(2, 3);
@@ -976,7 +976,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testRetainAll_Empty_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 1, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 1, 1, 1, 1, 1);
         instance.addAll(c);
 
         c = Arrays.asList(2, 3);
@@ -993,7 +993,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testClear() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 1, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 1, 1, 1, 1, 1);
         instance.addAll(c);
         instance.clear();
 
@@ -1007,7 +1007,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testClear_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 1, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 1, 1, 1, 1, 1);
         instance.addAll(c);
         instance.clear();
 
@@ -1021,7 +1021,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testGet() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
         Integer expResult = 7;
         Integer result = instance.get(2);
@@ -1035,7 +1035,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testGet_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
         Integer expResult = 7;
         Integer result = instance.get(2);
@@ -1049,7 +1049,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testSet() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
         Integer expResult = 7;
         Integer result = instance.set(2, 9);
@@ -1063,7 +1063,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testSet_Order() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.set(2, 9);
@@ -1080,7 +1080,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testSet_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
         Integer expResult = 7;
         Integer result = instance.set(2, 9);
@@ -1094,7 +1094,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testSet_Order_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.set(2, 9);
@@ -1111,7 +1111,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testAdd_int_GenericType() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
         int expResult = 8;
         instance.add(2, 9);
@@ -1124,7 +1124,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testAdd_int_GenericType_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
         int expResult = 8;
         instance.add(2, 9);
@@ -1137,7 +1137,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testAdd_int_GenericType_Order() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.add(2, 9);
@@ -1152,7 +1152,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testAdd_int_GenericType_Order_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.add(2, 9);
@@ -1167,7 +1167,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testRemove_int() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         Integer expResult = 7;
@@ -1183,7 +1183,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testRemove_int_Size() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.remove(2);
@@ -1201,7 +1201,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testRemove_int_Order() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.remove(2);
@@ -1218,7 +1218,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testRemove_int_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         Integer expResult = 7;
@@ -1234,7 +1234,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testRemove_int_Size_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.remove(2);
@@ -1252,7 +1252,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testRemove_int_Order_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.remove(2);
@@ -1269,7 +1269,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testIndexOf() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
         Integer arg = 7;
 
@@ -1286,7 +1286,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testIndexOf_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
         Integer arg = 7;
 
@@ -1303,7 +1303,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testLastIndexOf() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
         Integer arg = 7;
 
@@ -1320,7 +1320,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testLastIndexOf_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
         Integer arg = 7;
 
@@ -1411,7 +1411,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testSubList() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         List expResult = Arrays.asList(1, 7, 7);
@@ -1449,7 +1449,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testSubList_SubList_Item_Update_idempotent() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         List<Integer> expResult = Arrays.asList(1, 7, 7);
@@ -1467,7 +1467,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testSubList_SubList_Item_Added() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         List<Integer> result = (SegmentedOasisList<Integer>) instance.subList(1, 4);
@@ -1485,7 +1485,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testSubList_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         List expResult = Arrays.asList(1, 7, 7);
@@ -1522,6 +1522,8 @@ public class SegmentedOasisListTest {
      * Test of equals, of class SegmentedOasisList.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence/equals tests.
+    @SuppressWarnings("unchecked")
     public void testEquals() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
@@ -1529,7 +1531,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         SegmentedOasisList<Integer> readInstance;
@@ -1550,6 +1552,8 @@ public class SegmentedOasisListTest {
      * Test of equals, of class SegmentedOasisList.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence/equals tests.
+    @SuppressWarnings("unchecked")
     public void testEquals_Overflow() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
@@ -1557,7 +1561,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         SegmentedOasisList<Integer> readInstance;
@@ -1580,7 +1584,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testPersistedSegmentCount() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         int expResult = 0;
@@ -1595,7 +1599,7 @@ public class SegmentedOasisListTest {
     @Test
     public void testPersistedSegmentCount_Overflow() {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         int expResult = 2;
@@ -1616,7 +1620,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         File[] subDirs = file.listFiles();
@@ -1636,7 +1640,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         File[] subDirs = file.listFiles();
@@ -1656,7 +1660,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(file.getAbsolutePath());
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         File[] subDirs = file.listFiles();
@@ -1676,7 +1680,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file.getAbsolutePath());
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         File[] subDirs = file.listFiles();
@@ -1689,6 +1693,8 @@ public class SegmentedOasisListTest {
      * Test of Persistence, of class SegmentedOasisList.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence/equals tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_size() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
@@ -1696,7 +1702,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>();
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         SegmentedOasisList<Integer> readInstance;
@@ -1717,6 +1723,8 @@ public class SegmentedOasisListTest {
      * Test of Persistence, of class SegmentedOasisList.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence/equals tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_size_Overflow() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
@@ -1724,7 +1732,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         SegmentedOasisList<Integer> readInstance;
@@ -1745,6 +1753,8 @@ public class SegmentedOasisListTest {
      * Test of Persistence, of class SegmentedOasisList.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence/equals tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_Elements_Overflow() throws Exception {
 
         File file = File.createTempFile("oasis-collection-test-persistence", "");
@@ -1752,7 +1762,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         SegmentedOasisList<Integer> readInstance;
@@ -1773,6 +1783,8 @@ public class SegmentedOasisListTest {
      * Test of Persistence, of class SegmentedOasisList.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence/equals tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_Custom_Store() throws Exception {
 
         File file = new File(System.getProperty("java.io.tmpdir") + File.separator
@@ -1785,7 +1797,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         SegmentedOasisList<Integer> readInstance;
@@ -1806,6 +1818,8 @@ public class SegmentedOasisListTest {
      * Test of Persistence, of class SegmentedOasisList.
      */
     @Test
+    // Unchecked cast is inherent to ObjectInputStream.readObject() in persistence/equals tests.
+    @SuppressWarnings("unchecked")
     public void testPersistence_Custom_Store_Overflow() throws Exception {
 
         File file = new File(System.getProperty("java.io.tmpdir") + File.separator
@@ -1818,7 +1832,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1);
         instance.addAll(c);
 
         SegmentedOasisList<Integer> readInstance;
@@ -1847,7 +1861,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.enableCache();
         instance.addAll(c);
 
@@ -1871,7 +1885,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.remove(2);
@@ -1889,7 +1903,7 @@ public class SegmentedOasisListTest {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(3, 2);
 
         // 2 persisted segment counts
-        Collection c = Arrays.asList(1, 1, 2, 3, 4, 5, 6, 7);
+        Collection<Integer> c = Arrays.asList(1, 1, 2, 3, 4, 5, 6, 7);
         instance.addAll(c);
 
         // remove 2 items form memory before compacting fast
@@ -1911,7 +1925,7 @@ public class SegmentedOasisListTest {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(3, 1);
 
         // 1 persisted segment counts
-        Collection c = Arrays.asList(1, 1, 2, 3, 4, 5);
+        Collection<Integer> c = Arrays.asList(1, 1, 2, 3, 4, 5);
         instance.addAll(c);
 
         // remove 2 items form memory before compacting fast
@@ -1933,8 +1947,8 @@ public class SegmentedOasisListTest {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(3, 1);
 
         // 1 persisted segment counts
-        List c = Arrays.asList(1, 1, 2, 3, 4, 5);
-        List expected = c.subList(2, c.size());
+        List<Integer> c = Arrays.asList(1, 1, 2, 3, 4, 5);
+        List<Integer> expected = c.subList(2, c.size());
         instance.addAll(c);
 
         // remove 2 items form memory before compacting fast
@@ -1956,7 +1970,7 @@ public class SegmentedOasisListTest {
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(3, 2);
 
         // 2 persisted segment counts
-        Collection c = Arrays.asList(1, 1, 2, 3, 4, 5, 6, 7);
+        Collection<Integer> c = Arrays.asList(1, 1, 2, 3, 4, 5, 6, 7);
         instance.addAll(c);
 
         // remove 2 items form memory before compacting fast
@@ -1980,7 +1994,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.enableCache();
         instance.addAll(c);
 
@@ -2003,7 +2017,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.remove(7);
@@ -2024,7 +2038,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.enableCache();
         instance.addAll(c);
 
@@ -2049,7 +2063,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.remove(6);
@@ -2072,7 +2086,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.enableCache();
         instance.addAll(c);
 
@@ -2096,7 +2110,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.addAll(c);
 
         instance.remove(5);
@@ -2117,7 +2131,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
         instance.enableCache();
         instance.addAll(c);
 
@@ -2142,7 +2156,7 @@ public class SegmentedOasisListTest {
         file.deleteOnExit();
 
         SegmentedOasisList<Integer> instance = new SegmentedOasisList<>(2, 2, file);
-        Collection c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
+        Collection<Integer> c = Arrays.asList(1, 1, 7, 7, 1, 1, 1, 1);
 
         instance.addAll(c);
 

@@ -44,6 +44,9 @@ class SegmentContext<K> implements Serializable {
         return hash;
     }
 
+    // The getClass() guard below ensures obj is a SegmentContext; the
+    // cast to SegmentContext<K> is unchecked only because K is erased.
+    @SuppressWarnings("unchecked")
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
