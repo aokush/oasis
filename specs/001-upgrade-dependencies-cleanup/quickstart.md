@@ -28,7 +28,7 @@ JAVA_HOME=<jdk21> ./mvnw -B clean package
 JAVA_HOME=<jdk25> ./mvnw -B clean package
 ```
 
-Expected: BUILD SUCCESS on both; Surefire reports 641 tests on each
+Expected: BUILD SUCCESS on both; Surefire reports 643 tests on each
 JDK (the 270-test pre-change baseline preserved, plus coverage
 additions), 0 failures, 0 skipped; Checkstyle runs during
 `validate` with zero violations.
@@ -132,7 +132,7 @@ at the 2.0.0 release cut.
   only major-version-breaking change is the Java baseline (21–25),
   shipped as 2.0.0 with migration guidance in README and §9 above.
 - Coverage: JaCoCo bundle LINE+BRANCH minimum 1.0 bound to `test`;
-  641 tests per JDK, 0 failures/skipped (2026-12-14 JDK 25
+  643 tests per JDK, 0 failures/skipped (2026-12-14 JDK 25
   `-Psecurity-audit verify` run; JDK 21 package run green).
 - Style: Checkstyle 0 violations over main+test sources; Javadoc
   clean; remaining javac unchecked warnings eliminated (T029/T060,
@@ -173,5 +173,5 @@ upgrade commits:
   plus 2 commented-out `// @Ignore` lines (one per test class).
   All removed; final greps zero (§7).
 - T023/T024 (conditional Fury/Kryo spikes): **not triggered** — JDK
-  serialization passes the constrained-heap gate (T035): 641 tests
+  serialization passes the constrained-heap gate (T035): the full suite
   green under `-Xmx64m` on JDK 25 (2026-12-14 rerun).

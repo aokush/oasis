@@ -83,7 +83,7 @@ check before pinning.
   (`junit-platform-suite`); `@AfterClass` → `@AfterAll`. Test intent
   preserved (FR-006); implementation added coverage tests beyond the
   270-test baseline, so passing is measured by the Surefire
-  "Tests run" count per JDK (641 total; 0 failures, 0 skipped).
+  "Tests run" count per JDK (643 total; 0 failures, 0 skipped).
 - **Rationale**: JUnit 6.1.3 is the current GA line; 5.14.x remains
   published but is no longer "latest". Jupiter/JUnit 6 supports the
   Java 21 floor. The suite class needs the platform-suite artifact,

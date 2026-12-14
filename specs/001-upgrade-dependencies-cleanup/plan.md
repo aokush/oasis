@@ -43,7 +43,7 @@ temporary per-process storage; data-model.md)
 **Testing**: JUnit Jupiter 6.1.3 via maven-surefire-plugin 3.7.0;
 270-test pre-existing baseline preserved through migration (48
 `@Test(expected=…)` → `assertThrows`, suite → `@Suite`) and
-additional coverage tests; final Surefire total is 641 tests per JDK
+additional coverage tests; final Surefire total is 643 tests per JDK
 with 0 failures/skipped (2026-12-14); JaCoCo
 0.8.16 100% line+branch `check`; Checkstyle 14.5.0 via plugin 3.6.0
 with ngeor rules 7.0.2 (R-03/R-05/R-06)

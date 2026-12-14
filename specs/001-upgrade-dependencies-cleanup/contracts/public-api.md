@@ -30,7 +30,7 @@ are not part of the consumer contract but likewise keep their names
 - Overflow: items beyond the in-memory threshold spill to segment
   files under `instanceStore()`; reads, iteration, compaction
   (`compact`/`compactFast`), and `destroy()` cleanup behave as
-  before on Java 21 and 25 (641-test suite preserving the 270-test
+  before on Java 21 and 25 (643-test suite preserving the 270-test
   baseline, FR-006).
 - Thread-safety: none promised beyond current documentation; no new
   promises may be introduced by this feature.

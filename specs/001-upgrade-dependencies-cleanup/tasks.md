@@ -4,7 +4,7 @@
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/, quickstart.md
 
-**Tests**: Included — required by FR-006/FR-007 and constitution Principles II–IV. Observe failing baseline first; never delete, skip, or weaken tests. Pass = 641 Surefire tests per JDK (270-test baseline preserved within the total), 0 failures/skipped (2026-12-14).
+**Tests**: Included — required by FR-006/FR-007 and constitution Principles II–IV. Observe failing baseline first; never delete, skip, or weaken tests. Pass = 643 Surefire tests per JDK (270-test baseline preserved within the total), 0 failures/skipped (2026-12-14).
 
 **Organization**: Grouped by user story (US1=P1, US2=P2, US3=P3), independently testable. Single-module Maven library.
 

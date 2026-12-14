@@ -7,7 +7,7 @@ are caught by CI on both matrix JDKs and by the quickstart checks.
 
 | Purpose | Command | Gate |
 |---|---|---|
-| Build + test | `./mvnw -B package` (JDK 21 or 25) | compilation clean; 641 tests pass (270-test baseline preserved plus coverage additions) |
+| Build + test | `./mvnw -B package` (JDK 21 or 25) | compilation clean; 643 tests pass (270-test baseline preserved plus coverage additions) |
 | Style | folded into default lifecycle (`validate` → checkstyle `check`) | zero violations, main + test |
 | Coverage | folded into default lifecycle (JaCoCo agent + report + check) | 100% line & branch of `src/main` |
 | Vulnerability audit | `./mvnw -Psecurity-audit verify` (NVD key via env) | zero known CVSS ≥ 7.0 findings, else dated exception; missing NVD key blocks merge unless dated exception recorded (never silently skipped) |
@@ -37,5 +37,5 @@ are caught by CI on both matrix JDKs and by the quickstart checks.
   consistently before proceeding.
 - Release version for this change is the current 2.0.0-SNAPSHOT,
   released as 2.0.0 (major). Test pass is measured by the Surefire
-  "Tests run" count per JDK: 641 total, with the 270-test baseline
+  "Tests run" count per JDK: 643 total, with the 270-test baseline
   preserved plus coverage additions.
