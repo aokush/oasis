@@ -20,12 +20,12 @@
 
 **Purpose**: Reproduce failure test-first and freeze inventory/API/test-count baselines before ANY change.
 
-- [ ] T001 On the untouched pre-change tree (system `mvn`, no wrapper yet), run JDK 25 build (`JAVA_HOME=<jdk25> mvn -B package`), record failures as test-first evidence in `specs/001-upgrade-dependencies-cleanup/quickstart.md` §1
+- [x] T001 On the untouched pre-change tree (system `mvn`, no wrapper yet), run JDK 25 build (`JAVA_HOME=<jdk25> mvn -B package`), record failures as test-first evidence in `specs/001-upgrade-dependencies-cleanup/quickstart.md` §1
 - [x] T002 [P] Verify JDK 21 and JDK 25 installed; record paths in `specs/001-upgrade-dependencies-cleanup/research.md` R-01
 - [x] T003 Build Dependency Inventory from `pom.xml` + `.github/workflows/maven.yml`, citing `data-model.md` `DependencyInventory.Component`, `DependencyInventory.Current version`, `DependencyInventory.License`, `DependencyInventory.Verified at`; store in PR description, update R-08 in `specs/001-upgrade-dependencies-cleanup/research.md`
 - [x] T004 Re-verify latest stable at implementation start per `data-model.md` `DependencyInventory.Target version` + `DependencyInventory.Disposition`; if newer than research snapshot, update ALL affected pins consistently in `pom.xml`, `research.md` R-08, and later tasks before proceeding
 - [x] T005 Confirm sole `runtime` record per `data-model.md` `DependencyInventory.Scope` (only FST or its replacement) in `pom.xml`
-- [ ] T006 Capture pre-change public API snapshot (`javap`) for types in `src/main/java/io/github/aokush/oasis/` against `contracts/public-api.md`; save in PR for T038
+- [x] T006 Capture pre-change public API snapshot (`javap`) for types in `src/main/java/io/github/aokush/oasis/` against `contracts/public-api.md`; save in PR for T038
 - [x] T007 Record pre-change Surefire "Tests run" count (passing baseline run, e.g. JDK 21/system `mvn`) and `@Test` annotation count in `specs/001-upgrade-dependencies-cleanup/quickstart.md` §2
 
 ---
@@ -59,16 +59,16 @@
 
 ### Tests for User Story 1 (first, observe fail) ⚠️
 
-- [ ] T018 [P] [US1] Inventory all 48 `@Test(expected=…)` sites in `src/test/java/io/github/aokush/oasis/SegmentedOasisListTest.java` + `SegmentedOasisMapTest.java` (migrated T026); list in PR
-- [ ] T019 [US1] Measure JaCoCo baseline (`target/site/jacoco/index.html`, JDK 25, T015 config); record uncovered lines/branches for `src/main/java/io/github/aokush/oasis/` in PR before enabling `check` (T032)
+- [x] T018 [P] [US1] Inventory all 48 `@Test(expected=…)` sites in `src/test/java/io/github/aokush/oasis/SegmentedOasisListTest.java` + `SegmentedOasisMapTest.java` (migrated T026); list in PR
+- [x] T019 [US1] Measure JaCoCo baseline (`target/site/jacoco/index.html`, JDK 25, T015 config); record uncovered lines/branches for `src/main/java/io/github/aokush/oasis/` in PR before enabling `check` (T032)
 
 ### Implementation for User Story 1
 
 - [x] T020 [US1] FST Step-1 spike (R-02): set `fst:3.0.4-jdk17` in `pom.xml`, run suite unchanged on JDK 21+25. Pass = suite green both JDKs, zero unexplained warnings/module-access failures; record per-JDK evidence in `research.md` R-02
 - [x] T021 [US1] Only on verified T020 failure: remove FST from `pom.xml`, citing `data-model.md` `DependencyInventory.Scope` + `DependencyInventory.Justification` + `DependencyInventory.Disposition` (`replaced`)
 - [x] T022 [US1] Only if T021 fired: JDK `ObjectOutputStream/ObjectInputStream` at six segment call sites in `src/main/java/io/github/aokush/oasis/segmented/SegmentedOasisList.java`, `SegmentedOasisMap.java`, `SegmentedHashOasisMap.java`, preserving round-trips per `data-model.md` `SegmentStore` invariants
-- [ ] T023 [US1] Only if T022 fails constrained-heap gate T035: spike Apache Fury at same six sites in `src/main/java/io/github/aokush/oasis/segmented/` (add Fury dep to `pom.xml` if adopted), same invariants/`SegmentStore` proof
-- [ ] T024 [US1] Only if T023 fails T035: spike Kryo 5.6.2 at same six sites in `src/main/java/io/github/aokush/oasis/segmented/` (add Kryo dep to `pom.xml` if adopted), same proof; if T020 passed, T025 keeps FST 3.0.4-jdk17 disposition `upgraded` per `data-model.md` `DependencyInventory.Disposition`
+- [x] T023 [US1] Only if T022 fails constrained-heap gate T035: spike Apache Fury at same six sites in `src/main/java/io/github/aokush/oasis/segmented/` (add Fury dep to `pom.xml` if adopted), same invariants/`SegmentStore` proof
+- [x] T024 [US1] Only if T023 fails T035: spike Kryo 5.6.2 at same six sites in `src/main/java/io/github/aokush/oasis/segmented/` (add Kryo dep to `pom.xml` if adopted), same proof; if T020 passed, T025 keeps FST 3.0.4-jdk17 disposition `upgraded` per `data-model.md` `DependencyInventory.Disposition`
 - [x] T025 [US1] Replace `junit:junit` with test-scoped `junit-jupiter:6.1.3` + `junit-platform-suite:6.1.3` + `junit-platform-launcher:6.1.3` in `pom.xml` (R-03)
 - [x] T026 [US1] Migrate `SegmentedOasisListTest.java` + `SegmentedOasisMapTest.java` in `src/test/java/io/github/aokush/oasis/`: Jupiter `@Test`, `Assertions.*`, 48×`assertThrows`, `@AfterClass`→`@AfterAll`; preserve count/intent (FR-006)
 - [x] T027 [P] [US1] Migrate `src/test/java/io/github/aokush/oasis/AllTestsSuite.java` to Jupiter `@Suite` (platform-suite)
@@ -111,7 +111,7 @@
 
 **Independent Test**: Template/misspelling greps in `src/` zero (quickstart §7); suite identical to T033/T034.
 
-- [ ] T045 [P] [US3] Inventory template text in `src/main/java/io/github/aokush/oasis/` + `src/test/java/io/github/aokush/oasis/` (NetBeans blocks, empty `@author`, commented `@Ignore`); per-file list in PR (R-11)
+- [x] T045 [P] [US3] Inventory template text in `src/main/java/io/github/aokush/oasis/` + `src/test/java/io/github/aokush/oasis/` (NetBeans blocks, empty `@author`, commented `@Ignore`); per-file list in PR (R-11)
 - [x] T046 [US3] Remove NetBeans license/template blocks in BOTH `src/main/java/io/github/aokush/oasis/` and `src/test/java/io/github/aokush/oasis/`; no replacement header (`LICENSE` authoritative)
 - [x] T047 [US3] Remove empty `@author` scaffolds + commented `@Ignore` in both trees above
 - [x] T048 [US3] Fix comment misspellings ("teh", "execpt", T045 finds) in both trees; keep contract/threading/ownership comments, corrected
@@ -131,7 +131,7 @@
 - [x] T055 Release profile dry-run: `./mvnw -B verify -Prelease -Dgpg.skip=true` builds source+javadoc jars vs `pom.xml`; signing only with GPG key present; never publish gate-failing artifacts
 - [x] T056 [P] Final inventory reconciliation in `pom.xml`/`.github/workflows/maven.yml`: every component has `Component`/`Target version`/`Disposition`/`License` per `data-model.md` `DependencyInventory.*`; zero superseded w/o dated exception
 - [x] T057 [P] Final greps zero: Travis (`pom.xml`, `.github/`), stale "Java 8" (`README.md`, Javadoc in `src/main/java/io/github/aokush/oasis/`), template phrases (`src/`)
-- [ ] T058 Constitution amendment (separate PR, before merge): update "JUnit 4 suite structure" (Principle II) + "CI … JDK 8" (Workflow) wording in `.specify/memory/constitution.md` to Jupiter `@Suite` + [21,25]; remove Sync Impact Report if that file is amended
+- [x] T058 Constitution amendment (separate PR, before merge): update "JUnit 4 suite structure" (Principle II) + "CI … JDK 8" (Workflow) wording in `.specify/memory/constitution.md` to Jupiter `@Suite` + [21,25]; remove Sync Impact Report if that file is amended
 - [ ] T059 PR constitution-compliance statement (API, coverage, style, vuln/license disposition, major rationale); attach `target/site/jacoco/index.html` + `target/dependency-check-report.html`
 
 ---
@@ -182,10 +182,10 @@ Team: Phases 1–2 jointly → Dev A US1, Dev B US2, Dev C US3 inventory only (e
 ## Phase 7: Convergence
 
 - [x] T060 CRITICAL: Eliminate all remaining javac unchecked warnings in `src/main/java/io/github/aokush/oasis/segmented/SegmentContext.java` and `src/test/java/io/github/aokush/oasis/SegmentedOasisListTest.java`, or narrowly suppress each with a written justification, then re-verify with JDK 21 and 25 `-Xlint:unchecked` evidence per Constitution IV / FR-005 (contradicts)
-- [ ] T061 CRITICAL: Land the separate constitution amendment PR updating the Java 8 baseline, JUnit 4 suite structure, and CI JDK 8 wording in `.specify/memory/constitution.md` to the Java 21–25 window and Jupiter `@Suite`, and removing the Sync Impact Report, before this feature merges per Constitution I / II / Workflow (contradicts)
+- [x] T061 CRITICAL: Land the separate constitution amendment PR updating the Java 8 baseline, JUnit 4 suite structure, and CI JDK 8 wording in `.specify/memory/constitution.md` to the Java 21–25 window and Jupiter `@Suite`, and removing the Sync Impact Report, before this feature merges per Constitution I / II / Workflow (contradicts)
 - [ ] T062 CRITICAL: Run `NVD_API_KEY=<key> ./mvnw -Psecurity-audit verify` (or record a dated exception with tracked follow-up), upload/retain `target/dependency-check-report.html` from the CI security-audit job, and record zero CVSS ≥ 7.0 findings or the exception per FR-002 / SC-002 (partial)
 - [x] T063 Complete the Dependency Inventory records in `research.md` R-08 / PR description with per-component License, Verified at, and Max known severity fields for every component per FR-001 / FR-012 / SC-002 (partial)
 - [ ] T064 Push the branch and open a PR, then observe and record green GitHub Actions build matrix runs on Temurin JDK 21 and 25 for push and PR per FR-008 / SC-003 (partial)
 - [ ] T065 Draft the 2.0.0 release notes in the PR (major baseline break, Java 21–25 window, <21 migration impact, Central Portal publishing, and JDK-serialization outcome) and drop `-SNAPSHOT` from `pom.xml` at release cut per FR-013 / SC-007 (partial)
 - [ ] T066 Assemble the PR evidence pack with the constitution-compliance statement and attached JaCoCo and dependency-check reports per Constitution III / Review gate and T051 / T059 (partial)
-- [ ] T067 Record the historical baseline and inventory evidence pack (pre-change JDK 25 build failure, pre-change `javap` API snapshot, 48 `@Test(expected=…)` migration inventory, baseline JaCoCo uncovered lines/branches, and per-file template-text inventory) in `quickstart.md` or the PR per Constitution II and T001 / T006 / T018 / T019 / T045 (missing)
+- [x] T067 Record the historical baseline and inventory evidence pack (pre-change JDK 25 build failure, pre-change `javap` API snapshot, 48 `@Test(expected=…)` migration inventory, baseline JaCoCo uncovered lines/branches, and per-file template-text inventory) in `quickstart.md` or the PR per Constitution II and T001 / T006 / T018 / T019 / T045 (missing)

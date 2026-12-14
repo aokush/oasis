@@ -143,3 +143,35 @@ at the 2.0.0 release cut.
   R-08 (T063). Attach `target/site/jacoco/index.html` and
   `target/dependency-check-report.html` to the PR.
 - Tests never deleted, skipped, or weakened; gates not lowered.
+
+## 11. Historical baseline evidence pack (T001/T006/T018/T019/T045/T067)
+
+Reconstructed 2026-12-14 from the pre-change tree (`origin/master`
+b63901b) in a detached worktree, since the baselines predate the
+upgrade commits:
+
+- T001 (JDK 25, system `mvn`, no wrapper): `mvn -B package` ->
+  BUILD FAILURE, 270 tests run, **97 errors** (56 map + 41 list),
+  root cause `InaccessibleObjectException` from FST 2.56 on JDK 25
+  (`module java.base does not "opens java.lang"`).
+- T006 (`javap` snapshot): public/protected signatures of the 9
+  public types in contracts/public-api.md captured pre-change and
+  re-captured post-change on JDK 25: **identical** (sha256 of the
+  signature listing `87f757aa...c3b2` both sides).
+- T018: `@Test(expected=…)` inventory pre-change = **48 sites**
+  (SegmentedOasisListTest 11 + SegmentedOasisMapTest 37), all
+  migrated to `assertThrows` in T026.
+- T019 (JaCoCo baseline): pre-change tree cannot run on JDK 25
+  (T001), so measured era-appropriately — JDK 8, original `jacoco`
+  profile, 270 tests green: **59% instruction** (3,026 missed of
+  7,509), **48% branch** (457 missed of 894). The 100% gate was
+  enabled only after coverage suites closed this gap.
+- T045 (template inventory): NetBeans template blocks in 10 files —
+  main: OasisCollection, OasisList, OasisMap, SegmentContext,
+  SegmentedOasisCollection, SegmentedOasisMap, Utilities; test:
+  AllTestsSuite, SegmentedOasisListTest, SegmentedOasisMapTest —
+  plus 2 commented-out `// @Ignore` lines (one per test class).
+  All removed; final greps zero (§7).
+- T023/T024 (conditional Fury/Kryo spikes): **not triggered** — JDK
+  serialization passes the constrained-heap gate (T035): 641 tests
+  green under `-Xmx64m` on JDK 25 (2026-12-14 rerun).
