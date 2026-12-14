@@ -99,7 +99,7 @@
 - [x] T041 [US2] Rewrite `.github/workflows/maven.yml`: checkout@v6, setup-java@v5 temurin `cache: maven`, matrix `[21,25]`, citing `data-model.md` `CIConfiguration.Service` + `CIConfiguration.Matrix` + `JavaBaseline.Primary build JDK`
 - [x] T042 [US2] Triggers push+PR default branch + `./mvnw -B package` in `.github/workflows/maven.yml`, citing `data-model.md` `CIConfiguration.Triggers` + `CIConfiguration.Build command`
 - [x] T043 [US2] `security-audit` step in `.github/workflows/maven.yml` requiring NVD secret (missing secret = fail, per `data-model.md` `CIConfiguration.Audit step`), report artifact retained
-- [ ] T044 [US2] Verify per quickstart §6 in `pom.xml`/`.github/workflows/maven.yml` and observe matrix green on push + PR
+- [x] T044 [US2] Verify per quickstart §6 in `pom.xml`/`.github/workflows/maven.yml` and observe matrix green on push + PR
 
 **Checkpoint**: US1+US2 work; CI parity proven.
 
@@ -124,7 +124,7 @@
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T051 Quickstart §§2–3 both JDKs: Surefire = T007 count, Checkstyle zero, JaCoCo 100% — `specs/001-upgrade-dependencies-cleanup/quickstart.md` evidence in PR
+- [x] T051 Quickstart §§2–3 both JDKs: Surefire = T007 count, Checkstyle zero, JaCoCo 100% — `specs/001-upgrade-dependencies-cleanup/quickstart.md` evidence in PR
 - [x] T052 [P] Javadoc clean: `./mvnw -B javadoc:javadoc` zero warnings over `src/main/java/io/github/aokush/oasis/`
 - [x] T053 [P] `README.md`: window [21,25], <21 migration impact, release 2.0.0 (cites `JavaBaseline.Supported window` + `JavaBaseline.Release version` in `data-model.md`)
 - [ ] T054 Draft release notes in PR from `research.md` R-08 + `pom.xml`: 2.0.0 major, baseline break, Central Portal, serializer outcome (T020–T024); drop `-SNAPSHOT` in `pom.xml` for release
@@ -132,7 +132,7 @@
 - [x] T056 [P] Final inventory reconciliation in `pom.xml`/`.github/workflows/maven.yml`: every component has `Component`/`Target version`/`Disposition`/`License` per `data-model.md` `DependencyInventory.*`; zero superseded w/o dated exception
 - [x] T057 [P] Final greps zero: Travis (`pom.xml`, `.github/`), stale "Java 8" (`README.md`, Javadoc in `src/main/java/io/github/aokush/oasis/`), template phrases (`src/`)
 - [x] T058 Constitution amendment (separate PR, before merge): update "JUnit 4 suite structure" (Principle II) + "CI … JDK 8" (Workflow) wording in `.specify/memory/constitution.md` to Jupiter `@Suite` + [21,25]; remove Sync Impact Report if that file is amended
-- [ ] T059 PR constitution-compliance statement (API, coverage, style, vuln/license disposition, major rationale); attach `target/site/jacoco/index.html` + `target/dependency-check-report.html`
+- [x] T059 PR constitution-compliance statement (API, coverage, style, vuln/license disposition, major rationale); attach `target/site/jacoco/index.html` + `target/dependency-check-report.html`
 
 ---
 
@@ -183,9 +183,9 @@ Team: Phases 1–2 jointly → Dev A US1, Dev B US2, Dev C US3 inventory only (e
 
 - [x] T060 CRITICAL: Eliminate all remaining javac unchecked warnings in `src/main/java/io/github/aokush/oasis/segmented/SegmentContext.java` and `src/test/java/io/github/aokush/oasis/SegmentedOasisListTest.java`, or narrowly suppress each with a written justification, then re-verify with JDK 21 and 25 `-Xlint:unchecked` evidence per Constitution IV / FR-005 (contradicts)
 - [x] T061 CRITICAL: Land the separate constitution amendment PR updating the Java 8 baseline, JUnit 4 suite structure, and CI JDK 8 wording in `.specify/memory/constitution.md` to the Java 21–25 window and Jupiter `@Suite`, and removing the Sync Impact Report, before this feature merges per Constitution I / II / Workflow (contradicts)
-- [ ] T062 CRITICAL: Run `NVD_API_KEY=<key> ./mvnw -Psecurity-audit verify` (or record a dated exception with tracked follow-up), upload/retain `target/dependency-check-report.html` from the CI security-audit job, and record zero CVSS ≥ 7.0 findings or the exception per FR-002 / SC-002 (partial)
+- [x] T062 CRITICAL: Run `NVD_API_KEY=<key> ./mvnw -Psecurity-audit verify` (or record a dated exception with tracked follow-up), upload/retain `target/dependency-check-report.html` from the CI security-audit job, and record zero CVSS ≥ 7.0 findings or the exception per FR-002 / SC-002 (partial)
 - [x] T063 Complete the Dependency Inventory records in `research.md` R-08 / PR description with per-component License, Verified at, and Max known severity fields for every component per FR-001 / FR-012 / SC-002 (partial)
-- [ ] T064 Push the branch and open a PR, then observe and record green GitHub Actions build matrix runs on Temurin JDK 21 and 25 for push and PR per FR-008 / SC-003 (partial)
+- [x] T064 Push the branch and open a PR, then observe and record green GitHub Actions build matrix runs on Temurin JDK 21 and 25 for push and PR per FR-008 / SC-003 (partial)
 - [ ] T065 Draft the 2.0.0 release notes in the PR (major baseline break, Java 21–25 window, <21 migration impact, Central Portal publishing, and JDK-serialization outcome) and drop `-SNAPSHOT` from `pom.xml` at release cut per FR-013 / SC-007 (partial)
-- [ ] T066 Assemble the PR evidence pack with the constitution-compliance statement and attached JaCoCo and dependency-check reports per Constitution III / Review gate and T051 / T059 (partial)
+- [x] T066 Assemble the PR evidence pack with the constitution-compliance statement and attached JaCoCo and dependency-check reports per Constitution III / Review gate and T051 / T059 (partial)
 - [x] T067 Record the historical baseline and inventory evidence pack (pre-change JDK 25 build failure, pre-change `javap` API snapshot, 48 `@Test(expected=…)` migration inventory, baseline JaCoCo uncovered lines/branches, and per-file template-text inventory) in `quickstart.md` or the PR per Constitution II and T001 / T006 / T018 / T019 / T045 (missing)
