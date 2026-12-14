@@ -124,9 +124,7 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
 
             @Override
             public void run() {
-                for (String dir : DIRECTORIES_TO_CLEAN) {
-                    Utilities.rmdir(new File(dir));
-                }
+                cleanupDirectoriesOnExit();
             }
 
         });
@@ -1206,6 +1204,17 @@ public class SegmentedOasisMap<K extends Serializable, V extends Serializable>
             }
         }
 
+    }
+
+    /**
+     * Removes the backing directories of all live instances. Invoked by the
+     * JVM shutdown hook; extracted so tests can exercise the cleanup without
+     * exiting the JVM. Behavior is unchanged.
+     */
+    static void cleanupDirectoriesOnExit() {
+        for (String dir : DIRECTORIES_TO_CLEAN) {
+            Utilities.rmdir(new File(dir));
+        }
     }
 
     // R-04: finalize() retained intentionally; migration to Cleaner deferred to follow-up PR.

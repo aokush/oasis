@@ -1795,4 +1795,44 @@ public class SegmentedMapsCoverageTest {
     public void testCompactFastPartialMemoryHash() {
         scenarioCompactFastPartialMemory(newHash());
     }
+
+    /**
+     * Test of the shutdown-hook cleanup removing registered directories
+     * (invoked directly so coverage does not depend on JVM-exit timing).
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    public void testCleanupDirectoriesOnExitImpl() throws Exception {
+        java.lang.reflect.Field field = SegmentedOasisMap.class.getDeclaredField("DIRECTORIES_TO_CLEAN");
+        field.setAccessible(true);
+        java.util.Queue<String> queue = (java.util.Queue<String>) field.get(null);
+        queue.clear();
+        java.nio.file.Path dir = Files.createTempDirectory("oasis-cleanup-");
+        Files.writeString(dir.resolve("inner.txt"), "x");
+        queue.add(dir.toAbsolutePath().toString());
+
+        SegmentedOasisMap.cleanupDirectoriesOnExit();
+
+        assertFalse(Files.exists(dir));
+    }
+
+    /**
+     * Test of the shutdown-hook cleanup removing registered directories
+     * (hash flavor).
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    public void testCleanupDirectoriesOnExitHash() throws Exception {
+        java.lang.reflect.Field field = SegmentedHashOasisMap.class.getDeclaredField("DIRECTORIES_TO_CLEAN");
+        field.setAccessible(true);
+        java.util.Queue<String> queue = (java.util.Queue<String>) field.get(null);
+        queue.clear();
+        java.nio.file.Path dir = Files.createTempDirectory("oasis-cleanup-");
+        Files.writeString(dir.resolve("inner.txt"), "x");
+        queue.add(dir.toAbsolutePath().toString());
+
+        SegmentedHashOasisMap.cleanupDirectoriesOnExit();
+
+        assertFalse(Files.exists(dir));
+    }
 }
