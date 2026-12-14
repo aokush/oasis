@@ -73,14 +73,14 @@
 - [x] T026 [US1] Migrate `SegmentedOasisListTest.java` + `SegmentedOasisMapTest.java` in `src/test/java/io/github/aokush/oasis/`: Jupiter `@Test`, `Assertions.*`, 48×`assertThrows`, `@AfterClass`→`@AfterAll`; preserve count/intent (FR-006)
 - [x] T027 [P] [US1] Migrate `src/test/java/io/github/aokush/oasis/AllTestsSuite.java` to Jupiter `@Suite` (platform-suite)
 - [x] T028 [US1] Retain three `protected finalize()` overrides + explicit calls in `src/main/java/io/github/aokush/oasis/segmented/` (R-04); suppress by mechanism: javac deprecation via compiler args in `pom.xml`, Checkstyle findings only via `config/checkstyle/suppressions.xml` (create if absent), each justified inline
-- [ ] T029 [US1] Fix all compiler warnings JDK 21/25 in `src/main/java/io/github/aokush/oasis/` + `src/test/java/io/github/aokush/oasis/` except T028 justified suppressions; label each a compatibility fix in commit (FR-005)
+- [x] T029 [US1] Fix all compiler warnings JDK 21/25 in `src/main/java/io/github/aokush/oasis/` + `src/test/java/io/github/aokush/oasis/` except T028 justified suppressions; label each a compatibility fix in commit (FR-005)
 - [x] T030 [US1] Fix all Checkstyle 14.5 violations (main+test, `config/checkstyle/checkstyle.xml`); then enable enforcing `check` execution at `validate` in `pom.xml` — zero violations on both JDKs
 - [x] T031 [US1] Close JaCoCo gaps test-first (add tests only, never weaken) in `src/test/java/io/github/aokush/oasis/` until LINE+BRANCH=1.0 for `src/main/java/io/github/aokush/oasis/`; narrow justified exclusions in `pom.xml` only if T019 proves unavoidable
 - [x] T032 [US1] Enable JaCoCo `check` execution (bundle LINE+BRANCH=1.0) in `pom.xml` after T031
 - [x] T033 [US1] JDK 21: `JAVA_HOME=<jdk21> ./mvnw -B clean package`; Surefire count matches T007, 0 failed/skipped; fix without weakening tests
 - [x] T034 [US1] JDK 25: `JAVA_HOME=<jdk25> ./mvnw -B clean package`, citing `data-model.md` `JavaBaseline.Primary build JDK`; same Surefire evidence as T033
 - [x] T035 [US1] Constrained heap: `JAVA_HOME=<jdk25> ./mvnw -B test -DargLine="-Xmx64m"` on overflow tests in `src/test/java/io/github/aokush/oasis/`; on failure loop T022→T023→T024 in order, then re-run T033–T035
-- [ ] T036 [US1] Audit: `NVD_API_KEY=<key> ./mvnw -Psecurity-audit verify`; missing key = FAIL (block, or dated exception per `data-model.md` `DependencyInventory.Justification`); zero CVSS≥7.0 in `target/dependency-check-report.html` citing `data-model.md` `DependencyInventory.Max known severity`
+- [x] T036 [US1] Audit: `NVD_API_KEY=<key> ./mvnw -Psecurity-audit verify`; missing key = FAIL (block, or dated exception per `data-model.md` `DependencyInventory.Justification`); zero CVSS≥7.0 in `target/dependency-check-report.html` citing `data-model.md` `DependencyInventory.Max known severity`
 - [x] T037 [US1] Update Java-window statements ([21,25]) citing `data-model.md` `JavaBaseline.Supported window` in `pom.xml`, Javadoc `src/main/java/io/github/aokush/oasis/OasisList.java`/`OasisMap.java`/`segmented/SegmentedOasisCollection.java`, `README.md`; zero stale "Java 8"
 - [x] T038 [US1] API freeze: `javap` vs T006/`contracts/public-api.md`, incl. `OJBECT_COUNT_IN_MEMORY`, `SegmentParitioner` in `src/main/java/io/github/aokush/oasis/segmented/`
 
@@ -176,3 +176,16 @@ Team: Phases 1–2 jointly → Dev A US1, Dev B US2, Dev C US3 inventory only (e
 
 - [P]=different files/no deps; [USn]=story traceability; no label in Setup/Foundational/Polish.
 - Conventional Commits per logical group; never weaken gates/tests to go green. Stop at checkpoints to validate independently.
+
+---
+
+## Phase 7: Convergence
+
+- [x] T060 CRITICAL: Eliminate all remaining javac unchecked warnings in `src/main/java/io/github/aokush/oasis/segmented/SegmentContext.java` and `src/test/java/io/github/aokush/oasis/SegmentedOasisListTest.java`, or narrowly suppress each with a written justification, then re-verify with JDK 21 and 25 `-Xlint:unchecked` evidence per Constitution IV / FR-005 (contradicts)
+- [ ] T061 CRITICAL: Land the separate constitution amendment PR updating the Java 8 baseline, JUnit 4 suite structure, and CI JDK 8 wording in `.specify/memory/constitution.md` to the Java 21–25 window and Jupiter `@Suite`, and removing the Sync Impact Report, before this feature merges per Constitution I / II / Workflow (contradicts)
+- [ ] T062 CRITICAL: Run `NVD_API_KEY=<key> ./mvnw -Psecurity-audit verify` (or record a dated exception with tracked follow-up), upload/retain `target/dependency-check-report.html` from the CI security-audit job, and record zero CVSS ≥ 7.0 findings or the exception per FR-002 / SC-002 (partial)
+- [x] T063 Complete the Dependency Inventory records in `research.md` R-08 / PR description with per-component License, Verified at, and Max known severity fields for every component per FR-001 / FR-012 / SC-002 (partial)
+- [ ] T064 Push the branch and open a PR, then observe and record green GitHub Actions build matrix runs on Temurin JDK 21 and 25 for push and PR per FR-008 / SC-003 (partial)
+- [ ] T065 Draft the 2.0.0 release notes in the PR (major baseline break, Java 21–25 window, <21 migration impact, Central Portal publishing, and JDK-serialization outcome) and drop `-SNAPSHOT` from `pom.xml` at release cut per FR-013 / SC-007 (partial)
+- [ ] T066 Assemble the PR evidence pack with the constitution-compliance statement and attached JaCoCo and dependency-check reports per Constitution III / Review gate and T051 / T059 (partial)
+- [ ] T067 Record the historical baseline and inventory evidence pack (pre-change JDK 25 build failure, pre-change `javap` API snapshot, 48 `@Test(expected=…)` migration inventory, baseline JaCoCo uncovered lines/branches, and per-file template-text inventory) in `quickstart.md` or the PR per Constitution II and T001 / T006 / T018 / T019 / T045 (missing)

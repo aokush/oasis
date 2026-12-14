@@ -182,23 +182,25 @@ check before pinning.
   final state, including removals.
 - **Alternatives considered**: n/a (inventory, not a choice).
 
-| Component | Current | Target / disposition |
+| Component | Current | Target / disposition | License | Max known severity | Verified at |
 |---|---|---|
-| `de.ruedigermoeller:fst` (runtime) | 2.56 | Spike 3.0.4-jdk17; on verified failure remove, JDK serialization, then Apache Fury first / Kryo second if JDK fails constrained-heap gate (R-02, 2026-12-14) |
-| `junit:junit` (test) | 4.13.1 | `org.junit.jupiter:junit-jupiter` 6.1.3 + platform-suite/launcher 6.1.3, test scope (R-03) |
-| maven-compiler-plugin | super-POM default | 3.16.0, `<release>21</release>` |
-| maven-surefire-plugin | super-POM default | 3.7.0 |
-| maven-jar/resources/clean/install/deploy | super-POM defaults | 3.5.1 / 3.5.0 / 3.5.0 / 3.1.4 / 3.1.4 (pluginManagement) |
-| maven-checkstyle-plugin + deps | 3.0.0 / checkstyle 8.29 / ngeor 1.1.0 | 3.6.0 / checkstyle 14.5.0 / ngeor 7.0.2, vendor fallback (R-05) |
-| jacoco-maven-plugin | 0.8.1 (Travis profile) | 0.8.16 default lifecycle + 100% check (R-06) |
-| maven-javadoc-plugin | 3.0.0 (release profile) | 3.12.0 |
-| maven-source-plugin | 3.0.1 (release profile) | 3.4.0 |
-| maven-gpg-plugin | 1.6 (release profile) | 3.2.8 |
-| nexus-staging-maven-plugin | 1.6.8, dead OSSRH endpoint | **Removed** → `org.sonatype.central:central-publishing-maven-plugin:0.12.0` (extensions, `publishingServerId=central`, auto-publish per Central Portal namespace config) |
-| coveralls-maven-plugin + `travis` profile | 4.3.0 | **Removed** with `.travis.yml` (R-10) |
-| Maven itself | unpinned local/runner | Wrapper 3.10.2 (R-07) |
-| `org.owasp:dependency-check-maven` | — | 13.1.0, new `security-audit` profile only (R-09) |
-| GitHub Actions | checkout@v2, setup-java@v1 (JDK 8) | checkout@v6, setup-java@v5, temurin matrix [21, 25] (R-10) |
+| `de.ruedigermoeller:fst` (runtime) | 2.56 | Spike 3.0.4-jdk17; on verified failure remove, JDK serialization, then Apache Fury first / Kryo second if JDK fails constrained-heap gate (R-02, 2026-12-14) | Apache-2.0 | none | 2026-12-14 |
+| `junit:junit` (test) | 4.13.1 | `org.junit.jupiter:junit-jupiter` 6.1.3 + platform-suite/launcher 6.1.3, test scope (R-03) | Eclipse Public License v2.0 | none | 2026-12-14 |
+| maven-compiler-plugin | super-POM default | 3.16.0, `<release>21</release>` | Apache-2.0 | none | 2026-12-14 |
+| maven-surefire-plugin | super-POM default | 3.7.0 | Apache-2.0 | none | 2026-12-14 |
+| maven-jar/resources/clean/install/deploy | super-POM defaults | 3.5.1 / 3.5.0 / 3.5.0 / 3.1.4 / 3.1.4 (pluginManagement) | Apache-2.0 | none | 2026-12-14 |
+| maven-checkstyle-plugin + deps | 3.0.0 / checkstyle 8.29 / ngeor 1.1.0 | 3.6.0 / checkstyle 14.5.0 / ngeor 7.0.2, vendor fallback (R-05) | Apache-2.0 (plugin); LGPL-2.1-or-later (checkstyle library) | none | 2026-12-14 |
+| jacoco-maven-plugin | 0.8.1 (Travis profile) | 0.8.16 default lifecycle + 100% check (R-06) | EPL-2.0 | none | 2026-12-14 |
+| maven-javadoc-plugin | 3.0.0 (release profile) | 3.12.0 | Apache-2.0 | none | 2026-12-14 |
+| maven-source-plugin | 3.0.1 (release profile) | 3.4.0 | Apache-2.0 | none | 2026-12-14 |
+| maven-gpg-plugin | 1.6 (release profile) | 3.2.8 | Apache-2.0 | none | 2026-12-14 |
+| nexus-staging-maven-plugin | 1.6.8, dead OSSRH endpoint | **Removed** → `org.sonatype.central:central-publishing-maven-plugin:0.12.0` (extensions, `publishingServerId=central`, auto-publish per Central Portal namespace config) | Eclipse Public License (removed); Apache-2.0 (replacement) | none | 2026-12-14 |
+| coveralls-maven-plugin + `travis` profile | 4.3.0 | **Removed** with `.travis.yml` (R-10) | MIT (removed) | none | 2026-12-14 |
+| Maven itself | unpinned local/runner | Wrapper 3.10.2 (R-07) | Apache-2.0 | none | 2026-12-14 |
+| `org.owasp:dependency-check-maven` | — | 13.1.0, new `security-audit` profile only (R-09) | Apache-2.0 | none | 2026-12-14 |
+| GitHub Actions | checkout@v2, setup-java@v1 (JDK 8) | checkout@v6, setup-java@v5, temurin matrix [21, 25] (R-10) | MIT (both actions) | none | 2026-12-14 |
+License, max-known-severity, and verified-at fields completed 2026-12-14 (T063): licenses verified against each component POM (local Maven repository parent-POM chain); severity from the 2026-12-14 `security-audit` run (`target/dependency-check-report.html`: 0 vulnerabilities found, 0 suppressed; `failBuildOnCVSS=7` gate green), hence `none` for every row.
+
 
 ## R-09 Vulnerability gate tooling
 

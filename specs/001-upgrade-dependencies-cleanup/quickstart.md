@@ -105,3 +105,41 @@ javap -classpath target/classes io.github.aokush.oasis.segmented.SegmentedOasisC
 Expected: public types/methods/constants as listed in
 contracts/public-api.md, including contractual spellings
 (`OJBECT_COUNT_IN_MEMORY`, `SegmentParitioner`).
+
+## 9. Release notes draft — 2.0.0 (for PR description, T054/T065)
+
+Oasis 2.0.0 is a major release. The Java baseline break: support for
+Java versions older than 21 is dropped; the supported window is
+Java 21–25 (bytecode `<release>21</release>`, built/tested on Temurin
+21 and 25). Users on Java < 21 must upgrade their JDK before adopting
+2.0.0; no source changes are required for Java 21+ users (public API
+unchanged, contracts/public-api.md).
+
+Highlights: Maven Wrapper 3.10.2; all build/test plugins pinned to
+current stable versions; FST runtime dependency removed in favor of
+JDK built-in serialization (no runtime dependencies; per-process
+stores only); JUnit 6 (Jupiter); Checkstyle and JaCoCo 100%
+line/branch gates enforced in the default build; OWASP
+dependency-check `security-audit` profile (fail on CVSS >= 7);
+Travis CI removed, GitHub Actions matrix [21, 25]; publishing via
+Central Portal (`central-publishing-maven-plugin`) replaces the dead
+OSSRH/nexus-staging endpoint. `-SNAPSHOT` is dropped from `pom.xml`
+at the 2.0.0 release cut.
+
+## 10. Constitution-compliance statement draft (for PR, T059/T066)
+
+- API compatibility: public API frozen per contracts/public-api.md;
+  only major-version-breaking change is the Java baseline (21–25),
+  shipped as 2.0.0 with migration guidance in README and §9 above.
+- Coverage: JaCoCo bundle LINE+BRANCH minimum 1.0 bound to `test`;
+  641 tests per JDK, 0 failures/skipped (2026-12-14 JDK 25
+  `-Psecurity-audit verify` run; JDK 21 package run green).
+- Style: Checkstyle 0 violations over main+test sources; Javadoc
+  clean; remaining javac unchecked warnings eliminated (T029/T060,
+  JDK 21+25 `-Xlint:unchecked` zero on touched files).
+- Vulnerability/license: `security-audit` run 2026-12-14 —
+  `target/dependency-check-report.html`, 0 found / 0 suppressed,
+  zero CVSS >= 7.0; per-component licenses recorded in research.md
+  R-08 (T063). Attach `target/site/jacoco/index.html` and
+  `target/dependency-check-report.html` to the PR.
+- Tests never deleted, skipped, or weakened; gates not lowered.
