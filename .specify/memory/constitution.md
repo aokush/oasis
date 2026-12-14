@@ -1,29 +1,3 @@
-<!--
-Sync Impact Report
-Version change: unversioned template scaffold -> 1.0.0
-Bump rationale: Initial ratification. The prior file was an unfilled
-  template with no version, principles, or governance rules in force,
-  so this is the first adopted constitution rather than a MAJOR,
-  MINOR, or PATCH amendment to an existing one.
-Modified principles (template placeholder -> adopted title):
-  - PRINCIPLE_1_NAME -> I. Library-First & Public API Stability
-  - PRINCIPLE_2_NAME -> II. Test-First (NON-NEGOTIABLE)
-  - PRINCIPLE_3_NAME -> III. Complete Coverage (NON-NEGOTIABLE)
-  - PRINCIPLE_4_NAME -> IV. Code Quality, Formatting & Style
-    (NON-NEGOTIABLE)
-  - PRINCIPLE_5_NAME -> V. Correctness, Resource Safety & Simplicity
-    at Scale
-Added sections:
-  - Open-Source Stewardship, Compatibility & Dependencies
-  - Development Workflow & Quality Gates
-Removed sections: none; template examples and placeholders were
-  replaced with project-specific content.
-Follow-up TODOs: none. No placeholder tokens are deferred.
-  RATIFICATION_DATE is recorded as the initial adoption date.
-This report is temporary review material and MUST be removed before
-  the constitution file is committed.
--->
-
 # Oasis Constitution
 
 ## Core Principles
@@ -45,8 +19,9 @@ public type is a published contract and MUST be treated as such:
 - Every new public type or member MUST have a clear purpose, Javadoc,
   and tests proving it is usable independently of downstream projects.
   Organizational-only or speculative public API MUST NOT be added.
-- The Java 8 source and target baseline declared in `pom.xml` MUST be
-  maintained until a major version change explicitly raises it.
+- The Java 21 minimum runtime baseline (supported window [21, 25])
+  declared in `pom.xml` MUST be maintained until a major version
+  change explicitly raises it.
 
 Rationale: Downstream projects compile against and embed Oasis; a
 silent contract change breaks consumers who cannot inspect or fix it.
@@ -64,8 +39,8 @@ red-green-refactor cycle:
 - Tests MUST cover normal, edge, boundary, and failure paths,
   including empty and null inputs, overflow from memory to disk
   segments, iteration, compaction, file cleanup, and exception cases.
-- Tests MUST live under `src/test`, follow the existing JUnit 4 suite
-  structure (`AllTestsSuite`), be deterministic, and clean up every
+- Tests MUST live under `src/test`, follow the existing JUnit Jupiter
+  suite structure (`@Suite` classes), be deterministic, and clean up every
   file and directory they create.
 - Refactoring MUST NOT proceed on red tests. A change that deletes,
   disables, or weakens a test to pass MUST be rejected in review.
@@ -76,7 +51,7 @@ Test coverage MUST be complete, measured, and enforced:
 
 - 100% line and 100% branch coverage of `src/main` MUST be maintained
   for every merge and release, as measured by JaCoCo (for example,
-  `mvn -P jacoco test jacoco:report`, per `pom.xml`).
+  `mvn -B package` (JaCoCo `check` bound to `test` in `pom.xml`)).
 - No change MAY be merged if it lowers coverage below 100%. Adding
   production code without fully covering tests is a rejection reason.
 - Coverage exclusions MUST be the narrowest possible, MUST be
@@ -187,7 +162,8 @@ passes; gates are verified by tooling output, not by assertion:
   tracked follow-up, and MUST NOT consist of deleting or disabling
   a gate.
 - CI MUST run the same build on pushes and pull requests to the
-  default branch (`.github/workflows/maven.yml`, JDK 8). A red CI
+  default branch (`.github/workflows/maven.yml`, Temurin JDK 21 and 25
+  matrix). A red CI
   build MUST block merging; "passes locally" is not an exception.
 - Defects reported by downstream users MUST be reproduced as a
   failing test before a fix is attempted (Principle II).
