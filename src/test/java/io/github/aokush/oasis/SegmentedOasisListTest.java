@@ -3,20 +3,28 @@ package io.github.aokush.oasis;
 import static org.junit.jupiter.api.Assertions.*;
 
 import io.github.aokush.oasis.segmented.SegmentedOasisList;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 public class SegmentedOasisListTest {
@@ -2834,5 +2842,320 @@ public class SegmentedOasisListTest {
 
     private void assertNumberFilesInDirectory(String dir, int fileCount) {
         assertEquals(fileCount, new File(dir).listFiles().length);
+    }
+
+    // ---- Fory segment storage (spec 003, US1) ----
+
+    private void assertSegmentFilesForyFramed(String storeDir) throws IOException {
+        try (Stream<Path> entries = Files.list(Path.of(storeDir))) {
+            List<Path> segments = entries
+                    .filter(path -> path.getFileName().toString().startsWith("segment-")).toList();
+            assertFalse(segments.isEmpty());
+            for (Path segment : segments) {
+                byte[] head = Arrays.copyOf(Files.readAllBytes(segment), 4);
+                assertArrayEquals(new byte[] {'O', 'A', 'S', 'F'}, head);
+            }
+        }
+    }
+
+    private record ForyPoint(int x, int y) implements Serializable {
+    }
+
+    private static class ForyAnimal implements Serializable {
+
+        private static final long serialVersionUID = 1L;
+
+        private final String name;
+
+        ForyAnimal(String name) {
+            this.name = name;
+        }
+
+        String name() {
+            return name;
+        }
+    }
+
+    private static final class ForyDog extends ForyAnimal {
+
+        private static final long serialVersionUID = 1L;
+
+        private final String breed;
+
+        ForyDog(String name, String breed) {
+            super(name);
+            this.breed = breed;
+        }
+
+        String breed() {
+            return breed;
+        }
+    }
+
+    /**
+     * Test that overflow segment IO round-trips contents exactly, including
+     * nulls and segment-boundary positions, using Fory-framed segment files.
+     *
+     * @throws IOException if file IO fails
+     */
+    @Test
+    public void testForySegmentOverflowRoundTrip() throws IOException {
+        Path store = Files.createTempDirectory("oasis-fory-list");
+        SegmentedOasisList<String> instance = new SegmentedOasisList<>(2, 2, store.toFile());
+        List<String> expected = Arrays.asList("a", "b", "c", "d", "e", null, "f", "g", "h");
+        instance.addAll(expected);
+
+        assertTrue(instance.persistedSegmentCount() >= 2);
+        assertEquals(expected.size(), instance.size());
+        assertArrayEquals(expected.toArray(), instance.toArray());
+        assertEquals("c", instance.get(2));
+        assertEquals("e", instance.get(4));
+        assertEquals("h", instance.get(8));
+        assertSegmentFilesForyFramed(instance.instanceStore());
+        instance.destroy();
+    }
+
+    /**
+     * Test that the full Serializable element surface (nested collections,
+     * records, polymorphic subtypes) survives the disk-overflow round-trip.
+     *
+     * @throws IOException if file IO fails
+     */
+    @Test
+    public void testForySegmentElementSurface() throws IOException {
+        Path store = Files.createTempDirectory("oasis-fory-element");
+        SegmentedOasisList<Serializable> instance = new SegmentedOasisList<>(2, 2, store.toFile());
+        ForyPoint point = new ForyPoint(3, 5);
+        Serializable nested = new java.util.ArrayList<>(Arrays.asList("n1", "n2"));
+        instance.add("plain");
+        instance.add(42);
+        instance.add(nested);
+        instance.add(point);
+        instance.add(new ForyDog("rex", "collie"));
+        instance.add("tail");
+
+        assertEquals(nested, instance.get(2));
+        assertEquals(point, instance.get(3));
+        Object dog = instance.get(4);
+        assertInstanceOf(ForyDog.class, dog);
+        assertEquals("rex", ((ForyAnimal) dog).name());
+        assertEquals("collie", ((ForyDog) dog).breed());
+        assertSegmentFilesForyFramed(instance.instanceStore());
+        instance.destroy();
+    }
+
+    /**
+     * Test that whole-collection serialization of an overflowing list
+     * round-trips contents and leaves Fory-framed segment files.
+     *
+     * @throws IOException if file IO fails
+     * @throws ClassNotFoundException if a serialized class cannot be found
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    public void testForyContainerRoundTripOverflow() throws IOException, ClassNotFoundException {
+        Path store = Files.createTempDirectory("oasis-fory-container");
+        SegmentedOasisList<String> instance = new SegmentedOasisList<>(2, 2, store.toFile());
+        List<String> expected = Arrays.asList("a", "b", "c", "d", "e", null, "f", "g");
+        instance.addAll(expected);
+
+        byte[] bytes;
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+            oos.writeObject(instance);
+            bytes = baos.toByteArray();
+        }
+
+        SegmentedOasisList<String> restored;
+        try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+            restored = (SegmentedOasisList<String>) ois.readObject();
+        }
+
+        assertEquals(expected.size(), restored.size());
+        assertArrayEquals(expected.toArray(), restored.toArray());
+        assertSegmentFilesForyFramed(restored.instanceStore());
+        restored.destroy();
+        instance.destroy();
+    }
+
+    /**
+     * Test that whole-collection serialization of an empty list round-trips.
+     *
+     * @throws IOException if file IO fails
+     * @throws ClassNotFoundException if a serialized class cannot be found
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    public void testForyContainerRoundTripEmpty() throws IOException, ClassNotFoundException {
+        SegmentedOasisList<String> instance = new SegmentedOasisList<>();
+
+        byte[] bytes;
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+            oos.writeObject(instance);
+            bytes = baos.toByteArray();
+        }
+
+        SegmentedOasisList<String> restored;
+        try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+            restored = (SegmentedOasisList<String>) ois.readObject();
+        }
+
+        assertTrue(restored.isEmpty());
+        assertEquals(0, restored.size());
+        restored.destroy();
+        instance.destroy();
+    }
+
+    // ---- Legacy (Java Serialization) migration (spec 003, US2) ----
+
+    private byte[] legacySegmentBytes(Object payload) throws IOException {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(baos)) {
+            out.writeObject(payload);
+        }
+        return baos.toByteArray();
+    }
+
+    private Object legacySegmentContext(Object data) throws ClassNotFoundException, NoSuchMethodException,
+            IllegalAccessException, InvocationTargetException, InstantiationException {
+        Class<?> clazz = Class.forName("io.github.aokush.oasis.segmented.SegmentContext");
+        Constructor<?> constructor = clazz.getDeclaredConstructor(Object.class);
+        constructor.setAccessible(true);
+        return constructor.newInstance(data);
+    }
+
+    private List<String> storeEntryNames(String storeDir) throws IOException {
+        try (Stream<Path> entries = Files.list(Path.of(storeDir))) {
+            return entries.map(path -> path.getFileName().toString()).sorted().toList();
+        }
+    }
+
+    /**
+     * Test that a legacy Java-serialized segment file migrates to ForyV1 on
+     * first access and its contents are preserved exactly.
+     *
+     * @throws IOException if file IO fails
+     */
+    @Test
+    public void testLegacySegmentFileMigratesOnFirstAccess() throws IOException {
+        Path store = Files.createTempDirectory("oasis-legacy-list");
+        SegmentedOasisList<String> instance = new SegmentedOasisList<>(2, 2, store.toFile());
+        instance.addAll(Arrays.asList("a", "b", "c", "d", "e", "f", "g", "h"));
+
+        Path segment0 = Path.of(instance.instanceStore(), "segment-0");
+        Files.write(segment0, legacySegmentBytes(new ArrayList<>(Arrays.asList("c", "d"))));
+
+        assertEquals("c", instance.get(2));
+        assertEquals("d", instance.get(3));
+
+        byte[] head = Arrays.copyOf(Files.readAllBytes(segment0), 4);
+        assertArrayEquals(new byte[] {'O', 'A', 'S', 'F'}, head);
+        assertEquals(Arrays.asList("segment-0", "segment-1"), storeEntryNames(instance.instanceStore()));
+        instance.destroy();
+    }
+
+    /**
+     * Test that a legacy container stream (pre-Fory writeObject format)
+     * restores contents exactly and rewrites segment files in ForyV1 framing.
+     *
+     * @throws Exception if fixture construction or deserialization fails
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    public void testLegacyContainerStreamMigrates() throws Exception {
+        Path store = Files.createTempDirectory("oasis-legacy-container");
+        String storagePath = store.toAbsolutePath().toString();
+        String segment0 = storagePath + File.separator + "segment-0";
+        String segment1 = storagePath + File.separator + "segment-1";
+
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (ObjectOutputStream out = new ObjectOutputStream(baos)) {
+            out.writeInt(2);
+            out.writeInt(2);
+            out.writeInt(6);
+            out.writeUTF(storagePath);
+            out.writeObject(new ArrayList<>(Arrays.asList("a", "b")));
+            out.writeObject(legacySegmentContext(new ArrayList<String>()));
+            out.writeObject(new ArrayList<>(Arrays.asList(segment0, segment1)));
+            out.writeObject(new ArrayList<>(Arrays.asList("c", "d")));
+            out.writeObject(new ArrayList<>(Arrays.asList("e", "f")));
+        }
+
+        SegmentedOasisList<String> restored = new SegmentedOasisList<>();
+        Method readObject = SegmentedOasisList.class.getDeclaredMethod("readObject", ObjectInputStream.class);
+        readObject.setAccessible(true);
+        try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(baos.toByteArray()))) {
+            readObject.invoke(restored, ois);
+        }
+
+        assertEquals(6, restored.size());
+        assertArrayEquals(new Object[] {"a", "b", "c", "d", "e", "f"}, restored.toArray());
+        assertSegmentFilesForyFramed(restored.instanceStore());
+        restored.destroy();
+    }
+
+    /**
+     * Test that a corrupt legacy segment file is retained byte-for-byte, no
+     * temporary files are left behind, and store contents stay exactly the
+     * same after the failed migration attempt.
+     *
+     * @throws IOException if file IO fails
+     */
+    @Test
+    public void testCorruptLegacySegmentRetainsFileAndLeavesNoTemps() throws IOException {
+        Path store = Files.createTempDirectory("oasis-legacy-corrupt");
+        SegmentedOasisList<String> instance = new SegmentedOasisList<>(2, 2, store.toFile());
+        instance.addAll(Arrays.asList("a", "b", "c", "d", "e", "f", "g", "h"));
+
+        Path segment0 = Path.of(instance.instanceStore(), "segment-0");
+        byte[] corrupt = new byte[] {9, 8, 7, 6, 5, 4};
+        Files.write(segment0, corrupt);
+        List<String> before = storeEntryNames(instance.instanceStore());
+
+        assertThrows(NullPointerException.class, () -> instance.get(2));
+
+        assertArrayEquals(corrupt, Files.readAllBytes(segment0));
+        assertEquals(before, storeEntryNames(instance.instanceStore()));
+        instance.destroy();
+    }
+
+    /**
+     * Test that large legacy segment files spread across multiple segments
+     * migrate to ForyV1 on first access with zero element loss (SC-003).
+     *
+     * @throws IOException if file IO fails
+     */
+    @Test
+    public void testLargeLegacySegmentsMigrateOnFirstAccess() throws IOException {
+        Path store = Files.createTempDirectory("oasis-legacy-large");
+        SegmentedOasisList<String> instance = new SegmentedOasisList<>(1000, 10_000, store.toFile());
+        List<String> expected = new ArrayList<>();
+        for (int i = 0; i < 100_000; i++) {
+            expected.add("v" + i);
+        }
+        instance.addAll(expected);
+
+        int segmentCount = instance.persistedSegmentCount();
+        assertTrue(segmentCount >= 6);
+
+        // Memory threshold holds [0, 1000); segment-0 covers [1000, 11000),
+        // segment-5 covers [51000, 61000). Plant legacy payloads in both.
+        Path segment0 = Path.of(instance.instanceStore(), "segment-0");
+        Path segment5 = Path.of(instance.instanceStore(), "segment-5");
+        Files.write(segment0, legacySegmentBytes(new ArrayList<>(expected.subList(1000, 11_000))));
+        Files.write(segment5, legacySegmentBytes(new ArrayList<>(expected.subList(51_000, 61_000))));
+
+        assertEquals("v1000", instance.get(1000));
+        assertEquals("v51000", instance.get(51_000));
+        assertEquals("v99999", instance.get(99_999));
+        assertEquals(expected.size(), instance.size());
+
+        assertArrayEquals(new byte[] {'O', 'A', 'S', 'F'},
+                Arrays.copyOf(Files.readAllBytes(segment0), 4));
+        assertArrayEquals(new byte[] {'O', 'A', 'S', 'F'},
+                Arrays.copyOf(Files.readAllBytes(segment5), 4));
+        assertEquals(segmentCount, storeEntryNames(instance.instanceStore()).size());
+        instance.destroy();
     }
 }

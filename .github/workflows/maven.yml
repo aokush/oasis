@@ -52,7 +52,18 @@ jobs:
           echo "::error::NVD_API_KEY secret is not set; the security audit must not be silently skipped (see research.md R-09)."
           exit 1
         fi
-        ./mvnw -B dependency-check:check -Psecurity-audit
+        # Retry on transient Maven Central failures (e.g. HTTP 429 under
+        # parallel-job load): the audit still fails the job if every attempt
+        # fails, including genuine vulnerability findings.
+        for attempt in 1 2 3; do
+          if ./mvnw -B dependency-check:check -Psecurity-audit; then
+            exit 0
+          fi
+          echo "Dependency Check attempt $attempt failed; retrying in 60s..."
+          sleep 60
+        done
+        echo "::error::Dependency Check failed after 3 attempts."
+        exit 1
     - name: Upload Dependency Check report
       if: always()
       uses: actions/upload-artifact@v4

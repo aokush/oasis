@@ -3,13 +3,11 @@ package io.github.aokush.oasis.segmented;
 import io.github.aokush.oasis.OasisList;
 import io.github.aokush.oasis.util.Utilities;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -60,6 +58,13 @@ public class SegmentedOasisList<E extends Serializable>
             cleanupDirectoriesOnExit();
         }
     };
+
+    /**
+     * Marker written first in container streams produced by this version;
+     * distinguishes Fory-embedded segment payloads from legacy streams whose
+     * first int is the in-memory item count.
+     */
+    private static final int SEGMENT_STREAM_MAGIC = 0x4F415346;
 
     private static final Logger LOGGER = Logger.getLogger(SegmentedOasisList.class.getName());
 
@@ -1165,6 +1170,7 @@ public class SegmentedOasisList<E extends Serializable>
      */
     private void writeObject(java.io.ObjectOutputStream stream) throws IOException {
 
+        stream.writeInt(SEGMENT_STREAM_MAGIC);
         stream.writeInt(itemsStoredInMemory);
         stream.writeInt(itemsStoredIneachSegment);
         stream.writeInt(size);
@@ -1174,7 +1180,9 @@ public class SegmentedOasisList<E extends Serializable>
         stream.writeObject(persistedSegTracker);
 
         for (String fileName : persistedSegTracker) {
-            stream.writeObject(getSegment(fileName).getData());
+            byte[] payloadBytes = SegmentSerializer.serializePayload(getSegment(fileName).getData());
+            stream.writeInt(payloadBytes.length);
+            stream.write(payloadBytes);
         }
 
     }
@@ -1188,7 +1196,9 @@ public class SegmentedOasisList<E extends Serializable>
      */
     private void readObject(ObjectInputStream stream) throws IOException, ClassNotFoundException {
 
-        itemsStoredInMemory = stream.readInt();
+        int firstInt = stream.readInt();
+        boolean foryContainer = firstInt == SEGMENT_STREAM_MAGIC;
+        itemsStoredInMemory = foryContainer ? stream.readInt() : firstInt;
         itemsStoredIneachSegment = stream.readInt();
         size = stream.readInt();
         storagePath = stream.readUTF();
@@ -1206,7 +1216,14 @@ public class SegmentedOasisList<E extends Serializable>
 
             SegmentContext<List<E>> segCtx = new SegmentContext<>();
             for (String fileName : persistedSegTracker) {
-                segCtx.setData((List<E>) stream.readObject());
+                if (foryContainer) {
+                    int payloadLength = stream.readInt();
+                    byte[] payloadBytes = new byte[payloadLength];
+                    stream.readFully(payloadBytes);
+                    segCtx.setData((List<E>) SegmentSerializer.deserializePayload(payloadBytes));
+                } else {
+                    segCtx.setData((List<E>) stream.readObject());
+                }
                 segCtx.markDirty();
                 writeSegment(segCtx, fileName);
             }
@@ -1247,9 +1264,8 @@ public class SegmentedOasisList<E extends Serializable>
 
         SegmentContext read = null;
 
-        try (FileInputStream fileStrm = new FileInputStream(new File(fileName));
-                ObjectInputStream in = new ObjectInputStream(fileStrm)) {
-            read = new SegmentContext((List<E>) in.readObject());
+        try {
+            read = new SegmentContext((List<E>) SegmentSerializer.readSegment(Path.of(fileName)));
 
         } catch (Exception ex) {
             LOGGER.log(Level.SEVERE, null, ex);
@@ -1266,9 +1282,8 @@ public class SegmentedOasisList<E extends Serializable>
                 cache.put(fileName, sgtCtx);
             } else {
 
-                try (FileOutputStream fileStrm = new FileOutputStream(new File(fileName));
-                        ObjectOutputStream out = new ObjectOutputStream(fileStrm)) {
-                    out.writeObject(sgtCtx.getData());
+                try {
+                    SegmentSerializer.writeSegment(sgtCtx.getData(), Path.of(fileName));
 
                 } catch (Exception ex) {
                     LOGGER.log(Level.SEVERE, null, ex);
